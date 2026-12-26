@@ -106,7 +106,7 @@ This is the correction worth making tonight, because it gets harder every week: 
 
 ### The skills do not show up in Claude Code
 
-Skills install into your project's own `.claude/skills/`, so they load only when Claude Code is opened in that project. Check you started `claude` from your project folder, then `ls .claude/skills` and expect the count for your level (`level:` in `content/setup/preferences.md`): 6 at `lite` (`content`, `creator-profile`, `director`, `post-writer`, `script-writer`, `taste-builder`), 15 at `standard` (adding `content-waterfall`, `cut-review`, `design-dna`, `long-form-editor`, `media-gen`, `on-camera-board`, `search-visibility`, `shorts-editor`, `watch`), 16 at `full` (adding `posting`). If a skill you just copied is still missing, open a new session: whether an open session picks up new skills depends on the Claude Code version (untested here).
+Skills install into your project's own `.claude/skills/`, so they load only when Claude Code is opened in that project. Check you started `claude` from your project folder, then `ls .claude/skills` and expect the count for your level (`level:` in `content/setup/preferences.md`): 7 at `lite` (`content`, `creator-profile`, `director`, `explore`, `post-writer`, `script-writer`, `taste-builder`), 16 at `standard` (adding `content-waterfall`, `cut-review`, `design-dna`, `long-form-editor`, `media-gen`, `on-camera-board`, `search-visibility`, `shorts-editor`, `watch`), 17 at `full` (adding `posting`). If a skill you just copied is still missing, open a new session: whether an open session picks up new skills depends on the Claude Code version (untested here).
 
 ### `.claude/skills/` has loose files like `SKILL.md` in it
 

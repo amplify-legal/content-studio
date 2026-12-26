@@ -76,7 +76,7 @@ One JSON per short, in `specs/<slug>/<id>.json`. `specs/example/podcast-guest-a-
 | `clock` | Whose file the times in `hook`, `question`, `answer` and `intro` are on. |
 | `hook` | `mode` (`aha` opens on the kicker line, else the question opens), `pieces` ([start, end, speaker] on the clock), `text`. |
 | `question`, `answer`, `intro`, `opening_line` | Pieces. The order rule: the aha line, then the question, then the answer, and the introduction of the guest at the END. |
-| `speed` | 1.1 to 1.25 on talk. |
+| `speed` | 1.1 to 1.25 on talk: 1.1 is the floor, 1.25 for a slow talker, never 1.0. |
 | `caption_drops`, `caption_fix` | Words dropped from the captions only (never the audio), and word fixes for the captions. |
 | `credit` | The credit line. `credit_for` replaces it with `<guest> · <their firm>` when the guest has a firm on record; your own names never sit beside a guest's. |
 | `graphic` | `kind` (`list`, `table`, `timeline`, `scene`, `bars`, `screen`, `none`), `items`, `keys` ([item, clock time] when each lights), `source_line`. |
@@ -213,6 +213,15 @@ These rules come from the build log of the run that produced this pipeline: abou
 - **Readings taken are logged.** Where the creator's words allow 2 readings, take the closest, write which, and move on.
 - **Rulings land in the taste file.** A ruling repeated across shorts becomes a default in the pipeline and a line in your taste file, never a fix on 1 spec.
 - **Read the clock off `date`.** The log's stamps ran ahead of the machine 6 times; a correction note fixes them.
+
+### Added after the November and December rounds (method; most of it is not in this script)
+
+- **In the script now:** on a tape 2 people share, a piece's audio tail also stops before the other person's next word, or their first syllable leaks in. And a `caption_fix` key that ends in a hyphen (`"for-"`) keeps that false start in the captions with the text you give it.
+- **Not in the script, do it by hand or build it:** the first word about 0.25 s in; the hook at normal speed with the speed-up after it; pieces rounded to whole frames (`content/reference/edit-lab/captions.md` 53); refuse a build with a double take (`scripts/cut_words_check.py` finds them).
+- **Find the lowest chin at full frame rate.** 1 sample a second misses a lean, and a credit ends up across a mouth.
+- **When the camera picture does not reach the top of the frame,** fill the gap with the median colour of the footage's own top rows, head columns left out, with a 64 px soft edge. A mirrored blur of a head looks like a second head.
+- **The guest's name shows only on frames where the guest is the one on screen.**
+- **At least 2 seconds of the host** in every podcast short.
 
 ### Known edges
 

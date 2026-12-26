@@ -144,6 +144,9 @@ A failed read retries the read, never the upload. A leg with a post id is never 
 - Reels on a **professional account** (Business or Creator). Instagram fetches the video from a **public https URL**, so the file needs hosting: put `file_url` on the leg, or name an upload command in the config's `hosting` block.
 - Limits the live system worked to: audio at 48 kHz at most, caption 2,200 characters, 5 hashtags at most, and a Reel over 3 minutes is not shown to non-followers.
 
+- **Before every reel the adapter reads your last 25 posts** and stops if one of them, at most 14 days old, has the same whole caption; it hands back that post's link instead of posting again. If that post belongs to another row of your plan, this row is marked failed and tells you to change a word. Why: a publish call can time out after the reel is already live, and the retry then posts it twice. If you mean to repeat a caption, change a word. When the read itself fails, nothing is posted and the leg is tried again later.
+- **Clean up hosted files.** Delete each public copy once its post is confirmed live, and put a size cap in your upload command. A free 1 GB plan was full in 2 months and the provider shut the whole project off.
+
 ### TikTok and Substack: hand cards
 
 - **TikTok**: at the time of writing, TikTok's developer guidelines do not allow a posting API for a tool that uploads to accounts you or your team manage, and an unaudited app posts privately only. So TikTok is a hand card. A third-party scheduler that holds its own audited access is a possible route; this module does not ship one.
@@ -215,7 +218,7 @@ This module is a generalised port of a posting system that runs live every day. 
 |---|---|
 | The approval gate, the file hash, words dropping approval, locked fields, the checks, the week skeleton, links later, both missed-leg rules, one post per leg, read-back retrying the read, the full-video comment once, the account identity refusal, an approval from another process reaching the runner, a hand upload marked posted only from a channel read, the not-approved warning, hand cards, reminders | **Tested offline in this port** by the 3 self-tests, on the fake adapter |
 | The Composio calls for YouTube (private upload, publishAt, read-back), LinkedIn (video with custom thumbnail through the Videos API, written posts, first comment) and Instagram (Reel, publish, comment) | **Tested in the live system this was ported from**, October and November 2026, through Composio. Rewritten here; **untested in this port** against a real account |
-| LinkedIn read-back through the public post page, LinkedIn @-mentions, the hosting command, the YouTube thumbnail on a long form, the `whoami` reads (YouTube `channels?mine=true`, LinkedIn's member id, Instagram's user id), the `composio connections list` output shape on your CLI version | **Untested** |
+| LinkedIn read-back through the public post page, LinkedIn @-mentions, the hosting command, the YouTube thumbnail on a long form, the `whoami` reads (YouTube `channels?mine=true`, LinkedIn's member id, Instagram's user id), the `composio connections list` output shape on your CLI version, the Instagram same-caption read before a reel (its `fields` and answer shape; an answer with no list refuses every reel) | **Untested** |
 | The direct routes for all 3 platforms | **Stubs, untested** |
 | TikTok and Substack posting by machine | **Not built, by design**: hand cards |
 

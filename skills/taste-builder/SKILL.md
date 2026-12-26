@@ -127,7 +127,7 @@ Each failure becomes one checklist line. A checklist that starts at 5 real lines
 Not part of a first sitting. Run each when the work first needs it, and say which one is due:
 
 - `director.md`: before the first recording. Walk the 7 questions once so they can strike or reword any; the `director` skill asks them before every recording after that.
-- `kinds/<kind>.md`: before the first recording of each kind (tutorial, masterclass, short, podcast, live). Walk the kind's starting defaults and keep what is theirs; lines from later review calls are appended with their receipt.
+- `kinds/<kind>.md`: before the first recording of each kind (tutorial, masterclass, short, talking head, podcast, live). Walk the kind's starting defaults and keep what is theirs; lines from later review calls are appended with their receipt.
 - `story-animations.md` and `motion-craft.md`: before the first animation is made for a video.
 - `on-screen-graphics.md`: before the first graphic shown on camera beside a live demo.
 - `live-training.md`: before the first live session.

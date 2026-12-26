@@ -70,5 +70,5 @@ Optional: `python3 opener.py --slide ../renders/title-slide.png --duration 6 --o
 ## What it does not do
 
 - It does not pick the moments. A person picks the keep ranges in `cuts`.
-- It does not clear privacy for you. The probe frames, the 1 fps full-resolution sweep of every share and the blur windows are checked by a person (`long-form-editor`, step 3). If your own workspace appears on screen, rebuild it clean instead of blurring it (`content/reference/lessons.md`, rule 9).
+- It does not clear privacy for you. The probe frames, the 1 fps full-resolution sweep of every share and the blur windows are checked by a person (`long-form-editor`, step 3). If your own workspace appears on screen, rebuild it clean, or blur it and have it rechecked (`content/reference/lessons.md`, rule 9).
 - It does not upload. `meta.py` writes a private payload; a person publishes after watching.

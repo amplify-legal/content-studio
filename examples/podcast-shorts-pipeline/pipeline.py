@@ -1113,6 +1113,11 @@ def plan(S, work=None):
         a2 = max(a2, lo + 0.005) if lo > a - 0.15 else a2   # never back into a word the spec trimmed off the front
         a2 = min(a2, a)
         nxt = min([w["s"] - off for w in ws if (w["s"] + w["e"]) / 2 - off > b and w["e"] - off > b - 0.05] or [b + 10])
+        # a tape 2 people share (one file, one offset): the tail also stops before the other person's next word,
+        # or their first syllable leaks into the end of this piece
+        for o_, po_ in people.items():
+            if o_ != role and po_.get("file") == p.get("file") and float(po_.get("offset") or 0.0) == off and po_.get("words"):
+                nxt = min([nxt] + [w["s"] - off for w in words(o_) if (w["s"] + w["e"]) / 2 - off > b and w["s"] - off > b - 0.05])
         cap = min(0.5, max(0.0, nxt - 0.03 - b))
         b2 = tr.decay_end(b, cap) if cap > 0.02 else b
         b2 = max(b, min(b2, nxt - 0.03)) if nxt - 0.03 > b else b
@@ -1600,7 +1605,8 @@ def clean_caption_words(ws, drops=(), fixes=None, money=None):
         core = re.sub(r"[^a-z0-9'\-]", "", t.lower())
         if FILLER.match(t) or core in drops:
             continue
-        if t.endswith("-") and len(core) <= 5 and not t.endswith("--"):   # a false start: "gon-", "w-", "s-"
+        named = any(k.endswith("-") and k.lower() == t.lower() for k in (fixes or {}))   # the spec spells it out: "for-"
+        if t.endswith("-") and len(core) <= 5 and not t.endswith("--") and not named:   # a false start: "gon-", "w-", "s-"
             continue
         if t.endswith("--"):
             t = t[:-2] + ","
@@ -1610,6 +1616,8 @@ def clean_caption_words(ws, drops=(), fixes=None, money=None):
             t = FIXES[base] + (punct.group(0) if punct else "")
         if fixes:
             for k, v in fixes.items():
+                if k.endswith("-") and not w["t"].endswith("-"):   # "for-" is the false start only, never every "for"
+                    continue
                 kp = re.search(r"[,.?!;:]+$", k)
                 if kp:
                     # (builder B's open item, guest R's F3 'Those 22,'): a target that names its own punctuation
@@ -4218,6 +4226,11 @@ def selftest():
     def lines_of(caps):
         return [" ".join(x[0] for x in c["w"]) for c in caps]
     # (the test sentences are invented, the same shape as the tape that broke each rule: word lengths, punctuation, timing)
+    fs = [{"t": t, "s": i * 0.3, "e": i * 0.3 + 0.2} for i, t in enumerate("I came for- the desk is for sale".split())]
+    if [w["t"] for w in clean_caption_words(fs)] != "I came the desk is for sale".split():
+        fails.append(f"false start dropped: {[w['t'] for w in clean_caption_words(fs)]}")
+    if [w["t"] for w in clean_caption_words(fs, fixes={"for-": "to"})] != "I came to the desk is for sale".split():
+        fails.append(f"false start named in caption_fix: {[w['t'] for w in clean_caption_words(fs, fixes={'for-': 'to'})]}")
     # cause 3, ig_native: 'deposits over' + 'disputes.' one line (guest C's F3-hook2 3.5 s)
     c1 = lines_of(ig_chunks([grp("There are owners that have lost their deposits over disputes.".split())], 1.25))
     if "deposits over disputes." not in c1:

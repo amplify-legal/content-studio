@@ -12,7 +12,8 @@ and the full page, opens every <details> so folded rows are checked too, then
 reads off the render:
 
   sideways scroll on the page and inside every scrolling box, text runs under
-  the floor (18px by default; SVG text at its drawn size), distinct type sizes
+  the floor (16px by default; SVG text at its drawn size), a reading size (the
+  size carrying the most characters) under 18px, distinct type sizes
   (at most 6), lowest contrast (reading text 4.5:1, text over 43px 3:1),
   controls and links under 44px, presence of prefers-reduced-motion,
   :focus-visible and ::selection rules, any prefers-color-scheme block, any
@@ -51,7 +52,8 @@ import time
 
 CHROME = os.environ.get("CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 DEFAULT_WIDTHS = [1440, 390]
-FLOOR_PX = 18.0      # finish.md section 2: nothing under 18px, code included
+FLOOR_PX = 16.0      # finish.md section 2: nothing under 16px, labels and code included
+BASE_PX = 18.0       # the same rule: the size carrying the most characters is 18px or over
 LARGE_PX = 43.0      # finish.md section 6: 3:1 above 43px, 4.5:1 for reading text
 MAX_SIZES = 6        # finish.md section 2: at most 6 sizes on a page
 TARGET_PX = 44.0     # finish.md section 5: every control, links included, 44px tall
@@ -59,7 +61,8 @@ TARGET_PX = 44.0     # finish.md section 5: every control, links included, 44px 
 CHECKS = [
     ("page_scroll", "No sideways scroll on the page"),
     ("box_scroll", "No sideways scroll inside any box"),
-    ("text_floor", "No text under the 18px floor"),
+    ("text_floor", "No text under the floor (default 16px)"),
+    ("reading_size", "Reading size at the base or over (default 18px)"),
     ("type_sizes", "At most 6 type sizes"),
     ("contrast_reading", "Reading text at 4.5:1 or better"),
     ("contrast_large", "Text over 43px at 3:1 or better"),
@@ -155,6 +158,9 @@ PROBE = r"""
   }
   const sizes = [...new Set(runs.map(r => Math.round(r.size)))].sort((a, b) => a - b);
   const small = runs.filter(r => r.size < FLOOR - 0.05);
+  const bySize = {};
+  for (const r of runs) { const k = Math.round(r.size); bySize[k] = (bySize[k] || 0) + r.txt.length; }
+  const readingSize = runs.length ? Number(Object.keys(bySize).sort((a, b) => bySize[b] - bySize[a])[0]) : 0;
   const fams = [...new Set(runs.map(r => r.cs.fontFamily.split(',')[0].replace(/["']/g, '').trim()))];
   let worstR = { ratio: 99 }, worstL = { ratio: 99 }, failR = 0, failL = 0;
   for (const r of runs) {
@@ -242,6 +248,7 @@ PROBE = r"""
     pageScroll, pageScrollWidth: pageScrollW, cutPastEdge: cut.slice(0, 8), nCut: cut.length,
     boxes: boxes.slice(0, 8), nBoxes: boxes.length, clippedBoxes: clipped.slice(0, 5), nClipped: clipped.length,
     textRuns: runs.length, hiddenRuns, sizes, nSizes: sizes.length,
+    readingSize, readingOk: !runs.length || readingSize >= opts.base - 0.05,
     under: small.length, underSamples: small.slice(0, 6).map(r => ({ size: Math.round(r.size * 10) / 10, sample: r.txt.slice(0, 40), where: sel(r.el) })),
     families: fams,
     worstReading: worstR.ratio === 99 ? null : worstR, failReading: failR,
@@ -295,6 +302,7 @@ def verdicts(m):
     out["box_scroll"] = (m["nBoxes"] == 0, "none" if m["nBoxes"] == 0 else f"{m['nBoxes']} box(es): {boxes_txt(m['boxes'])}")
     out["text_floor"] = (m["under"] == 0, "none" if m["under"] == 0 else
                          f"{m['under']} run(s), e.g. " + "; ".join(f"{s['size']}px \"{s['sample']}\" in {s['where']}" for s in m["underSamples"][:3]))
+    out["reading_size"] = (m["readingOk"], f"{m['readingSize']}px carries the most characters")
     out["type_sizes"] = (m["nSizes"] <= MAX_SIZES, f"{m['nSizes']}: " + ", ".join(str(s) for s in m["sizes"]))
     wr = m["worstReading"]
     out["contrast_reading"] = (m["failReading"] == 0, "no reading text" if not wr else
@@ -326,7 +334,7 @@ def launch(pw):
     return pw.chromium.launch(headless=True)
 
 
-def check_page(br, path, widths, out_dir=None, settle_ms=1500, step_wait=120, floor=FLOOR_PX, shots=True, no_js=True):
+def check_page(br, path, widths, out_dir=None, settle_ms=1500, step_wait=120, floor=FLOOR_PX, shots=True, no_js=True, base=BASE_PX):
     path = os.path.abspath(path)
     url = "file://" + path
     res = {}
@@ -376,7 +384,7 @@ def check_page(br, path, widths, out_dir=None, settle_ms=1500, step_wait=120, fl
         opened = pg.evaluate("(() => { const d = [...document.querySelectorAll('details:not([open])')]; d.forEach(x => x.open = true); return d.length; })()")
         if opened:
             pg.wait_for_timeout(400)
-        m = pg.evaluate(PROBE, {"floor": floor, "large": LARGE_PX, "target": TARGET_PX})
+        m = pg.evaluate(PROBE, {"floor": floor, "base": base, "large": LARGE_PX, "target": TARGET_PX})
         ctx.close()
         info = {
             "page_height": first_view_height, "page_height_folds_open": m["pageHeight"], "families": m["families"], "text_runs": m["textRuns"],
@@ -462,7 +470,9 @@ def fixture(body=CLEAN_BODY, drop=(), extra_css="", head=""):
 
 FIXTURES = [
     ("clean page passes every check", fixture(), set()),
-    ("16px code fails the floor", fixture(CLEAN_BODY + '<p><code style="font-size:16px">/a/path</code></p>'), {"text_floor"}),
+    ("15px code fails the floor", fixture(CLEAN_BODY + '<p><code style="font-size:15px">/a/path</code></p>'), {"text_floor"}),
+    ("16px code passes the floor", fixture(CLEAN_BODY + '<p><code style="font-size:16px">/a/path</code></p>'), set()),
+    ("a page read at 16px fails the reading size", fixture(CLEAN_BODY + '<p style="font-size:16px">' + "reading text at sixteen " * 20 + '</p>'), {"reading_size"}),
     ("folded 14px text is still read", fixture(CLEAN_BODY + '<details><summary style="min-height:44px">More</summary><p style="font-size:14px">folded</p></details>'), {"text_floor"}),
     ("SVG text drawn at 8px fails the floor", fixture(CLEAN_BODY + '<svg viewBox="0 0 100 50" width="100" height="50"><text x="2" y="20" font-size="8">tiny</text></svg>'), {"text_floor"}),
     ("9 type sizes fail the scale", fixture(CLEAN_BODY + "".join(f'<p style="font-size:{s}px">s{s}</p>' for s in (20, 22, 26, 28, 30))), {"type_sizes"}),
@@ -517,7 +527,8 @@ def main():
     ap.add_argument("--widths", default=",".join(str(w) for w in DEFAULT_WIDTHS))
     ap.add_argument("--json", action="store_true", help="print the JSON to stdout instead of the report")
     ap.add_argument("--out", help="absolute folder for the screenshots and the JSON (default: under the system temp folder)")
-    ap.add_argument("--floor", type=float, default=FLOOR_PX, help="type floor in px (default 18, finish.md section 2)")
+    ap.add_argument("--floor", type=float, default=FLOOR_PX, help="type floor in px (default 16)")
+    ap.add_argument("--base", type=float, default=BASE_PX, help="lowest reading size in px, the size carrying the most characters (default 18)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -541,14 +552,14 @@ def main():
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             br = launch(pw)
-            res = check_page(br, absp, widths, out_dir=out_dir, floor=a.floor)
+            res = check_page(br, absp, widths, out_dir=out_dir, floor=a.floor, base=a.base)
             br.close()
     except Exception as e:
         print(f"page_check: could not render {absp}: {type(e).__name__}: {e}", file=sys.stderr)
         sys.exit(2)
     for r in res.values():
         r.pop("raw", None) if not a.json else None
-    doc = {"page": absp, "checked": time.strftime("%Y-%m-%d %H:%M"), "floor_px": a.floor, "widths": res,
+    doc = {"page": absp, "checked": time.strftime("%Y-%m-%d %H:%M"), "floor_px": a.floor, "base_px": a.base, "widths": res,
            "pass": all(c["pass"] for r in res.values() for c in r["checks"].values())}
     json_path = os.path.join(out_dir, "page_check.json")
     with open(json_path, "w") as f:

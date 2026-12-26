@@ -10,17 +10,17 @@
 
 | You are working on | Read | What it covers |
 |---|---|---|
-| Captions, the karaoke word highlight, the yellow highlighter, cards, boxes, lower thirds, fonts, where text sits | `captions.md` | 51 lessons in 10 groups (the credit checked against the chin, added 7 Nov; karaoke, size and fonts, timing, safe frame, cards, highlighter, review, the co-host's channel, the 27 to 29 Oct shorts build: caption layout, caption on a face, the Instagram sticker, `caption_fix`, titles, the credit, graphic type) |
-| Sound: loudness, clean-up, de-reverb, music beds, ducking, laughs, swooshes, 48 kHz, regenerated words, Riverside tracks, drift, silences, fillers | `sound.md` | 30 entries (a podcast mix through 3 review rounds, added 7 Nov; the 29 Oct harshness chain and its meter, retime offsets, the Riverside ingest of 26 Oct among them) |
-| Picture: shot grammar, layouts, face reading, second angles, upscale limits, 9:16 crops, push-ins, screen zooms, tutorial layouts, light and colour, eye line, jump cuts, frame rate, encode | `picture.md` | 37 techniques (a darker face lifted on its own track, added 7 Nov; the panel solver, the stacked question hook, blurred never black, hand face boxes, duo tails, tutorial layouts as of 29 Oct) |
-| Motion: HyperFrames craft, alpha overlays, compositing traps, story animations (Omni, Seedance, Veo, a flat 2D mascot), cards and count-ups, shorts motion, transitions, progress bars, end screens | `motion.md` | about 39 lessons in 11 groups (the Instagram look as built, card windows, `ig_between`, animation directions A, B, C and their ink traps) |
-| Blurs and privacy on footage, then the pipeline end to end: clip picks, EDLs, transcription, word boundaries, verify loop, cut-review repeats, render reliability, uploads, what the creator rejected, retention | `privacy-and-pipeline.md` | 16 privacy lessons and 16 pipeline lessons (B16, a detached render hanging at its final flush, added 7 Nov; the shorts build added tutorial screen masks, off-limits topic openers, the render gate and disk freeze, the build log's record traps, review rounds, snap and speaker traps, the spec shape), plus 7 from the co-host's channel and 6 from a podcast edit run in a cloud session (C1 to C6, added 7 Nov) |
+| Captions, the karaoke word highlight, the yellow highlighter, cards, boxes, lower thirds, fonts, where text sits | `captions.md` | 56 lessons in 11 groups (names in captions, frame-exact timing, boxes on long video and the phone-made look, added 25 Dec; the credit checked against the chin, added 7 Nov; karaoke, size and fonts, timing, safe frame, cards, highlighter, review, the co-host's channel, the 27 to 29 Oct shorts build: caption layout, caption on a face, the Instagram sticker, `caption_fix`, titles, the credit, graphic type) |
+| Sound: loudness, clean-up, de-reverb, music beds, ducking, laughs, swooshes, 48 kHz, regenerated words, Riverside tracks, drift, silences, fillers | `sound.md` | 33 entries (cleaning a room out of a voice, music with no duck, rotating tracks and their licence, added 25 Dec; a podcast mix through 3 review rounds, added 7 Nov; the 29 Oct harshness chain and its meter, retime offsets, the Riverside ingest of 26 Oct among them) |
+| Picture: shot grammar, layouts, face reading, second angles, upscale limits, 9:16 crops, push-ins, screen zooms, tutorial layouts, light and colour, eye line, jump cuts, frame rate, encode | `picture.md` | 44 techniques (iPhone HDR clips that come out neon, a key light that follows the face, trimming screen recordings, the clean first frame, added 25 Dec; a darker face lifted on its own track, added 7 Nov; the panel solver, the stacked question hook, blurred never black, hand face boxes, duo tails, tutorial layouts as of 29 Oct) |
+| Motion: HyperFrames craft, alpha overlays, compositing traps, story animations (Omni, Seedance, Veo, a flat 2D mascot), cards and count-ups, shorts motion, transitions, progress bars, end screens | `motion.md` | about 54 lessons in 13 groups (text and graphics over a talking face, and 2 fast vertical styles measured, added 25 Dec; the Instagram look as built, card windows, `ig_between`, animation directions A, B, C and their ink traps) |
+| Blurs and privacy on footage, then the pipeline end to end: clip picks, EDLs, transcription, word boundaries, verify loop, cut-review repeats, render reliability, uploads, what the creator rejected, retention | `privacy-and-pipeline.md` | 22 privacy lessons, 16 pipeline lessons and 14 on rough cuts, proof and uploads (A17 to A22 on blurring, C7 to C20 on rough cuts, openings, uploads and proving sync, added 25 Dec; B16, a detached render hanging at its final flush, added 7 Nov; the shorts build added tutorial screen masks, off-limits topic openers, the render gate and disk freeze, the build log's record traps, review rounds, snap and speaker traps, the spec shape), plus 7 from the co-host's channel and 6 from a podcast edit run in a cloud session (C1 to C6, added 7 Nov) |
 
 **On the co-host's channel** (a second creator with their own taste file) their own rulings govern taste; the methods and shared mechanics here apply. 17 lessons from that channel were added on 29 Oct (the "From the co-host's channel" entries in each file).
 
 **How the examples are named.** Every person is a role (the creator, the host, the co-host, the editor) and every podcast guest a letter (guest X, guest C), the same letter in every file. Tutorials are numbered in the order each file first meets them (`tutorial-1`, `tutorial-2`), so `tutorial-3` in `picture.md` is not necessarily `tutorial-3` in `captions.md`. The numbers, the failed tries and the dates are real.
 
-Each file is under 400 lines, so a session can read the whole of one. Read the one for the job before the first render, the same way `content/taste/kinds/<kind>.md` is read before a cut.
+Each file is under 480 lines, so a session can read the whole of one. Read the one for the job before the first render, the same way `content/taste/kinds/<kind>.md` is read before a cut.
 
 ## The traps that cost the most time
 
@@ -55,6 +55,18 @@ From the 3 to 6 Nov builds (added 2026-11-07):
 21. **Calibrate libass on the machine that burns.** The same caption layout drew letters together on a Linux box because its factor was 0.691, not the Mac's 0.63 (`privacy-and-pipeline.md` C1).
 22. **A credit is checked against the lowest chin, never the face detector's box**, or it runs across a beard and passes (`captions.md` 50).
 23. **Keep the raw tracks until the finals pass cut-review**, and run builds that share a piece cache one after the other (`privacy-and-pipeline.md` C2, C3).
+
+From the November and December builds (added 2026-12-25):
+
+24. **A loudness meter cannot hear a room.** Listen to each speaker alone, and pick the clean-up setting from 4 to 6 versions of the same 60 s. The strongest one can sound robotic (`sound.md`, "Cleaning a room out of a voice").
+25. **Whoever placed the blurs does not clear them.** 11 leaks were found by a fresh reader after 5 workers had rechecked their own masks, 10 of them under 0.7 s, all beside a scroll or an app switch (`privacy-and-pipeline.md` A18).
+26. **A piece that does not end on a whole frame drags the sound behind the captions**, 0.15 to 0.21 s by the end of 22 pieces (`captions.md` 53).
+27. **Cut on the sound, not on transcript times plus padding.** The padding was the silence everyone could see (`privacy-and-pipeline.md` C8).
+28. **A zoom is 1 transform on 1 curve.** A push and a sideways move on 2 different curves reads as choppy (`motion.md` L).
+29. **An overlay approved from stills can sit on the face for 219 frames.** Check every frame it is up (`motion.md` L).
+30. **A wait with no time limit cost 4 hours for a 1-minute render** (`privacy-and-pipeline.md` C12).
+31. **A cut can land inside a word and pass every frame, sync and caption check.** Compare every cut with the word times before the render (`privacy-and-pipeline.md` C17).
+32. **`drawbox` never moves**: it works its size out once. Slide an `overlay` instead (`motion.md` L).
 
 ## After any episode build, commit its text files
 

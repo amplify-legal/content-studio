@@ -323,6 +323,40 @@ From the 27 to 29 Oct podcast shorts build (added 29 Oct evening; "fix N" is a n
 - **Receipts:** the editor's work log, 2026-11-05 16:18 and 16:24 (the hook sample's frame sheet: "light lift reads natural").
 - **Where it lives now:** here. A general light match across a whole video is the footage tools' job (`editing-rules.md`); this is the per-track case.
 
+### 38. Overhead light on a face cam: a key light that follows the face, never a curve on the whole frame (added 2026-12-25)
+- **Final method:** face landmarks per frame (Apple Vision, half size, smoothed over about 3 frames), soft masks for the eye sockets, the lower face and the forehead, and a brightness-only gain in linear light so every pixel keeps its hue. Eye sockets up to +0.8 stop, lower face +0.16, a hot forehead down 0.4. An ellipse at the open-eye height protects the irises, so a blink keeps its cover. The room's colour measured unchanged. About 4 minutes of compute per minute of 1080p, plus 2 for the face read.
+- **Tried and dropped:** a shot-matching light tool (it matches shots, it does not relight: the face went 4 to 5 L* darker); a whole-frame shadow curve (it lifts the coloured things behind the person too and looks flat); a shadow lift inside the person's cut-out (kept the room, but lifted the irises 10 L* and wobbled on fast moves); an eye mask that followed the lid (closed lids went bright on every blink).
+- **Not tested:** AI relighters. They need a large graphics card or a cloud upload of your tape, and they redraw pixels, so the face can drift.
+- **Cheaper than all of it:** put a light in front of you instead of above you.
+
+### 39. Trimming a screen recording so only the app shows (added 2026-12-25)
+- **Final method:** cut off the menu bar, the tabs, the address bar and any coloured capture outline before anyone reviews it. On a 2940x1912 laptop recording: about 76 px off the top for an app window, about 240 for a browser, 10 to 12 on the other sides.
+- **Trap 1 (Tella):** a layout's picture box is fitted to the uncropped recording, and the cropped picture sits centred inside it. A box the size of the frame leaves a white margin that you cannot see on a white page in a small preview. Make the box bigger than the frame and check at 1280 px or wider.
+- **Trap 2:** a clip can change app halfway. One clip was trimmed from a single frame that showed one app and was a browser for 60 of its 72 seconds. Pull a frame every 3 s before choosing the trim.
+
+### 40. Cut a short from the camera file, never from the published video (added 2026-12-25)
+- **What failed:** a 9:16 column cropped around the face out of a finished 1080p video. The face filled the frame, the labels sat on the forehead, and white captions vanished on the white screens.
+- **What works:** the camera's own track, a crop solved per piece (32), and on a screen stretch a boxed caption or the screen on top with the face under it.
+
+### 41. The screen stays when the words are about the screen (added 2026-12-25)
+- **Final method:** before putting the face full frame, look at the screen under that line. If the creator zooms, scrolls or points there, the screen stays. A first pass that chose layouts from the words alone hid the very thing being pointed at.
+- **The spot they name is highlighted.** When the creator names or reads something on screen and their own mouse is not on it, highlight it for as long as they talk about it. Walk the transcript for every on-screen thing they name and look at that second.
+- **A small zoom on the mouse** (about 1.2x) while something is shown on screen; a bigger one feels rough.
+
+### 42. The first frame is clean (added 2026-12-25)
+- Look at the first seconds for anything in shot that is not the subject: a desk edge, an object beside the board, clutter on a shelf. Crop in or paint it out on the first frame at least. A rough look further in is fine; a rough first frame reads as unprofessional.
+
+### 43. Take the separate tracks, not the composed file (added 2026-12-25)
+- A share link gives you the composed picture, which may already be zoomed until the edges of the screen are gone. Export the separate tracks (screen and camera) when the tool offers it. They can run 1 to 2 frames ahead of the composed file: compare the camera square at plus and minus 2 frames and correct per clip.
+- A frame "from the video" comes from the final export, not the raw tape: tints and labels may exist only there.
+
+### 44. iPhone HDR clips that come out neon (added 2026-12-25)
+- **What goes wrong:** an iPhone films in HDR by default (HLG, Dolby Vision 8.4). A home-made table that converts it to normal colour can come out far too bright and neon, greens and oranges above all.
+- **What worked:** convert first with macOS's own tool, then edit the result: `avconvert --source <in.mov> --output <out.mp4> --preset Preset1920x1080`. It gave true colours.
+- **How sure:** reported by 1 user on their own clips, not measured by us. Convert 1 clip, put it beside the original on the phone, and look before you do the rest.
+- **How to tell a clip is HDR:** `ffprobe -v error -select_streams v:0 -show_entries stream=color_transfer <file>` prints `arib-std-b67` for HLG.
+- **Or skip it:** turn HDR Video off in the iPhone's camera settings before filming.
+
 ## Lessons that had no other home before this book (29 Oct 2026), and what still waits on a ruling
 
 In the reference setup the editor's sessions would not have found these, because they sat only in a work-log row, a research or lab page, a build folder, the co-host's project folder, a script docstring or the editor's own night notes. If you adopt one, give it a home in your taste files or your runbook:

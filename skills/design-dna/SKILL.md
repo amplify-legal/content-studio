@@ -96,10 +96,10 @@ On any surface, first:
 
 ```bash
 python3 .claude/skills/design-dna/scripts/page_check.py <page.html>        # 1440 and 390
-python3 .claude/skills/design-dna/scripts/page_check.py --self-test        # 19 fixtures, about 1 to 2 minutes
+python3 .claude/skills/design-dna/scripts/page_check.py --self-test        # 21 fixtures, about 1 to 2 minutes
 ```
 
-It reads the finish off the render (`references/finish.md` section 6): sideways scroll on the page and inside every box, text under the floor (18px default, `--floor N` to read a surface against its own measured floor), at most 6 sizes, contrast, controls and links under 44px, the reduced-motion, focus and selection rules, no dark mode, no gradient. Exit 1 on any fail. A link inside a line of prose is counted and exempt; a link standing on its own is a target. It needs Playwright (`pip install playwright`, then `playwright install chromium`, or set `CHROME=/path`).
+It reads the finish off the render (`references/finish.md` section 6): sideways scroll on the page and inside every box, text under the floor (16px default, `--floor N` to read a surface against its own measured floor), a reading size under 18px (`--base N`), at most 6 sizes, contrast, controls and links under 44px, the reduced-motion, focus and selection rules, no dark mode, no gradient. Exit 1 on any fail. A link inside a line of prose is counted and exempt; a link standing on its own is a target. It needs Playwright (`pip install playwright`, then `playwright install chromium`, or set `CHROME=/path`).
 
 Then, on a measured surface, `dna_check.py`. It has a source half (always runs, standard library only) and a pixel half (runs when the spec has a `pixels` block, needs Pillow plus Chrome or Chromium; set `CHROME=/path` if it is not found). Source checks: type floor, type tiers, shadows, required signatures and CSS, bans (em dashes, dark mode, gradients, emoji), counted phrases, and the full-screen layout rule. Pixel checks: ground share, colour-family shares per declared register (`<meta name="dna-register" content="...">`), and connected-region counts. A missing renderer is reported as **SKIP**, never as a pass.
 
@@ -130,7 +130,7 @@ Full text belongs in `core.json`; these are the ones most easily lost.
 
 **Full screen, adaptive size.** No fixed `max-width` column floating in the middle of a wide screen. The layout spans the viewport with a fluid side gutter, `padding-inline: clamp(16px, 4vw, 64px)`. Grids reflow with `repeat(auto-fit, minmax(...))`, never a fixed column count. Type may scale with `clamp()` above the floor. A fixed-size canvas (a 1920x1080 deck, a thumbnail) scales uniformly to fill the window and never lets its container squeeze it: the container carries `flex: none` and the canvas its minimum size. Check at 1728x1080, 1920x1080 and phone width before it ships.
 
-**Type floors.** 18px in components, 16px anywhere. Each surface also declares its floor as a ratio of its body size plus an absolute backstop in its `dna.json`, because a bare pixel floor inherited from another surface fails pages that are proportionally fine. When inheriting CSS from somewhere else, scale sizes up to meet the floor; never copy a small size forward.
+**Type floors.** 18px for reading text, 16px anywhere. Each surface also declares its floor as a ratio of its body size plus an absolute backstop in its `dna.json`, because a bare pixel floor inherited from another surface fails pages that are proportionally fine. When inheriting CSS from somewhere else, scale sizes up to meet the floor; never copy a small size forward.
 
 **Type families.** `{BRAND_FONT_DISPLAY}` headlines, `{BRAND_FONT_BODY}` body, `{BRAND_FONT_LABEL}` uppercase labels, as set in `content/brand.md`. If the display face ships 1 weight, never set `font-weight` above 400 on a display element: you get a synthetic bold. Hierarchy comes from size and colour.
 

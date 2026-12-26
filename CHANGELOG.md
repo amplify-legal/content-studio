@@ -2,6 +2,42 @@
 
 What changed in the pack, newest first. After a `git pull`, read the newest entry, then redo the copy in `SETUP.md` step 4.
 
+## 2026-12-25
+
+About 7 weeks of new lessons, a page for beginners, a skill for thinking an idea through, and 1 new check. After a `git pull`, redo the copy blocks in `SETUP.md` step 4 for your level. Your own taste files are never overwritten, so if you want the new starting defaults in a taste file you already have, read this list and copy the lines you like.
+
+### New pages and skills
+
+- `reference/start-with-these.md`: 16 lessons in everyday words for somebody who films on a phone, each with where the detail lives. Linked from `README.md` and `START-HERE.md`.
+- `skills/explore`: thinks an idea through in 5 short stages before you build or record it, stopping after each one. It installs at every level, so the counts are now 7 skills at lite, 16 at standard and 17 at full.
+- `templates/taste/kinds/talking-head.md`: a sixth kind sheet, for the video you film yourself on your phone.
+- `templates/taste/teach-in-60.md`: 1 lesson in under a minute, and how to record 5 in a sitting.
+
+### Rules that replaced older ones
+
+- **Your own screen on camera may be blurred**, as long as every blurred stretch is rechecked by somebody who placed none of the blurs and a person looks before it ships. It was "always rebuild a clean copy". The clean copy is still the safest route (`reference/lessons.md`, rule 9).
+- **Speed on a short: 1.1x is the floor and 1.25x the top.** Nothing goes out at normal speed after the hook.
+- **Page text:** reading text at 18px or more and nothing under 16px. It was 18px for everything. `page_check.py` checks both.
+
+### New lessons, by topic
+
+- **Sound** (`edit-lab/sound.md`): taking the room out of a voice, with the settings picked by ear; music set by level, with no ducking; rotating tracks and why a famous song never goes on YouTube.
+- **Captions** (`edit-lab/captions.md` 52 to 56): a pass for names, pieces cut to whole frames, captions above a low face, boxes on long videos, the phone-made look.
+- **Picture** (`picture.md` 38 to 44): iPhone clips that come out neon (a user's report, not measured by us), a key light that follows the face, trimming a screen recording, cutting a short from the camera file, keeping the screen up when the words are about it, a clean first frame.
+- **Motion** (`motion.md` L and M): text and graphics over a talking face, zooms on 1 curve, comparison videos, chapter cards, a moving progress bar, and 2 fast vertical styles measured frame by frame.
+- **Privacy** (`privacy-and-pipeline.md` A17 to A22): blur the name and not the window, leaks beside a scroll, reading names by machine, filmed laptops and phones, names said out loud.
+- **Rough cuts, proof and uploads** (C7 to C20): who each line is said to, no dead space, openings, double takes, cuts that land inside a word, proving picture and sound match piece by piece, videos that turn into "Deleted video", posts that go out twice.
+- **Thumbnails** (`templates/taste/thumbnails.md`): lessons from 60 builds, and what 71 strong thumbnails had in common.
+- **Publishing** (`lessons.md` 7l to 7q): the tease week, captions built from your own sentences, proving a live, cleaning up hosted files.
+- **Review** (`lessons.md` 11l to 11o), **podcasts** (what to ask after you stop recording), **lives** (a debrief), **the director** (your own analogy first), **the waterfall** (1 list of what each video is owed).
+
+### Scripts
+
+- `scripts/cut_words_check.py`, new: reads the words of a cut for double takes, half words, an opening too fast to follow, a clipped ending, a cut that lands inside a word, and words lost in the render.
+- `posting/scripts/adapters/instagram.py`: before every reel, does not post a caption found among your last 25 posts from the last 14 days. Tested offline against a pretend account, not yet against a live one.
+- `skills/design-dna/scripts/page_check.py`: the 16px floor, the 18px reading size, and `--base`.
+- `examples/podcast-shorts-pipeline/pipeline.py`: 2 small caption and sound fixes. The other methods from those rounds are described in its `README.md`; they are not in the script.
+
 ## 2026-11-07
 
 Three additions: a setup that fits you, posting by machine, and the lessons learned since 3 Nov. After a `git pull`, read `SETUP.md` "Changing level" before you redo the copy: step 4 now has one copy block per level.

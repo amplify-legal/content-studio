@@ -4,7 +4,7 @@ Run it on every page after the build and before the page check. It is where a pa
 assembled. It draws on a public motion-pass method from a design creator's video, the
 make-interfaces-feel-better checklist and the Impeccable craft floor. **Your own locked rules
 (`content/brand.md`, `RULINGS.md`) win every conflict**: the defaults below assume a light-mode,
-single-accent, full-width house style with an 18px floor and no em dashes. Change the ones that
+single-accent, full-width house style with 18px reading text, a 16px floor and no em dashes. Change the ones that
 are not yours.
 
 ## 1. One built visual per section that holds numbers
@@ -18,7 +18,7 @@ visual.
 ## 2. One type scale
 
 Base 18px times 1.333: 18, 24, 32, 43, 57, plus one hero size up to about 135px. At most 6 sizes
-on a page. Nothing under 18px, code included. Headings take `text-wrap: balance`, body
+on a page. The size that carries most of the words is 18px or more; nothing at all is under 16px, labels and code included (2026-11-04, it was 18px for everything). Headings take `text-wrap: balance`, body
 `text-wrap: pretty`, the body tabular numerals.
 
 ## 3. Motion: one authored moment, the rest is feedback
@@ -56,8 +56,8 @@ Run the page check at 1440 and 390:
 python3 .claude/skills/design-dna/scripts/page_check.py <page.html>
 ```
 
-It must report: no sideways scroll on the page or inside any box, no text under 18px, at most 6
-sizes, reading text at 4.5:1 (3:1 above 43px), no control under 44px, the reduced-motion block
+It must report: no sideways scroll on the page or inside any box, no text under 16px, reading
+text at 18px or more, at most 6 sizes, reading text at 4.5:1 (3:1 above 43px), no control under 44px, the reduced-motion block
 present, no `prefers-color-scheme`, no gradient. Then open the screenshots it wrote and look. One
 batched fix round, one confirm round, then stop.
 

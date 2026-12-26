@@ -4,7 +4,7 @@
 
 > My judgment, held as files rather than in somebody's head. **Taste is data, skills are engines.** Every skill in this pack reads these files and none of them restates a rule from them. Correct a thing once, here, and every skill gets it at once.
 >
-> **For any recording or cut of a known kind, read `kinds/<kind>.md` first** (tutorial, masterclass, short, podcast, live; `kinds/README.md` tells them apart), then that kind's edit file. `director.md` is what gets asked before the camera turns on.
+> **For any recording or cut of a known kind, read `kinds/<kind>.md` first** (tutorial, masterclass, short, talking head, podcast, live; `kinds/README.md` tells them apart), then that kind's edit file. `director.md` is what gets asked before the camera turns on.
 >
 > The one rule that governs all drafting: nothing gets drafted in my voice before my own words for it exist. The machine structures what I said. It never writes in my place.
 
@@ -20,6 +20,7 @@
 
 | If the question is | Read |
 |---|---|
+| how do I teach 1 thing in under a minute, and record 5 in a sitting | `teach-in-60.md` |
 | how do I talk and write | `voice.md` |
 | my own bio, the version I reuse | `bio.md` |
 | what makes me stop scrolling, and what makes me leave | `hooks.md` |

@@ -55,7 +55,10 @@ The full text goes in `description`; the upload step appends the chapters when t
 3. The guest's name line and links, when there is a guest (a guest bio paragraph goes below or goes).
 4. 2 to 3 short paragraphs about the video, written for your audience, naming the products and tasks (named entities are what AI answers quote, `evidence.md` section 3).
 5. The chapters.
+   Then 1 subscribe line, if you use one.
 6. Every link the video promises on camera, each fetched and returning 200 in the session that ships it.
+
+**Keep it short and clean** (a creator's correction, 2026-12): the contact link first, then the free resource, each with 1 emoji in front if that is your style. No list of requirements, no warnings, no install times: those belong in the video or on the resource page.
 
 **If your must-dos say links open every description**, the 2 orders conflict: decide which one you keep and change the other file, so a session never has to guess.
 

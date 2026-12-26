@@ -253,6 +253,10 @@ The threshold is a property of the room, not a constant. A quiet studio detects 
 
 **Filler words stay in the audio. Captions drop standalone "uh" and "um".** Chasing every filler in a 2 shot makes visible jump cuts, and the cure is worse than the disease. False starts and stutter runs are different: those cut, on word boundaries.
 
+### Who is each line said to, and nothing said twice
+
+Before any silence is cut, decide who every line is spoken to. Lines to the viewer stay; directions to the editor and thinking out loud go. Where a line was recorded more than once, keep the last complete take with eyes on the lens, checked on the camera picture at large size. Then run `python3 scripts/cut_words_check.py <kept-words.json> --no-times` (the method: `content/reference/edit-lab/privacy-and-pipeline.md` C7, C8 and C10).
+
 ### Boundaries
 
 **A pause is cut only between 2 transcript words**, and only where at least 0.6 seconds of that gap is measured quiet. Tightening every stretch below -38 dB off a silence list alone clipped 5 quiet spoken words in a 9 minute cut.

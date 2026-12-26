@@ -47,6 +47,14 @@ The rules a builder must not break (each one was broken at least once on that bu
 
 Where the older Style section below disagrees with the starting defaults in `shorts-formats.md` (a black top band and a black title card; "no glows" against a soft accent glow on animations in light mode), the taste file wins for podcast and tutorial shorts. Frame 0 still carries the title (the title stickers on the native look). One choice is yours to settle: the native look's 34 px capital floor (measured off a platform's own caption) against the shared 47 px gate (`captions.md` 45).
 
+**Added 2026-12-25, before and after every render:**
+
+- **Before:** run `python3 scripts/cut_words_check.py` on the kept words (said twice, half words, an opening over 265 words a minute), and once with `--pieces` on the cut list (a cut that lands inside a word). Leave about 0.25 s of real footage before the first word and start the speed-up after the hook. Speed is 1.1x at least, 1.25x at most.
+- **The camera file, not the published video**, is what a 9:16 crop is cut from.
+- **After:** transcribe the finished file, run the same check with `--duration` and `--kept`, then a person listens to the first 5 s and the last 3 s.
+- **A phone video of yourself** follows `content/taste/kinds/talking-head.md`; a quick lesson follows `content/taste/teach-in-60.md`.
+- The methods: `content/reference/edit-lab/captions.md` 52 to 56 and `privacy-and-pipeline.md` C7 to C11.
+
 ## The law: the transcript is a search index, never evidence
 
 A transcript tells you roughly what words exist and roughly where. It does not tell you **who said them, when the voice actually starts, where the silence is, or what is on screen.** Those 4 are settled by `silencedetect`, by RMS windows over the waveform, or by extracted frames that a person or a script LOOKS at. Never by a word timing.

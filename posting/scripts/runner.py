@@ -126,9 +126,16 @@ def post_one(ctx, leg, mode):
         update(ctx, leg["id"], attempts=n, last_error=str(ex)[:400], status="failed" if n >= 3 else "approved")
         pp.log(ctx, leg["id"], "error", mode=mode, attempt=n, error=str(ex)[:400], by="runner")
         return f"ERROR ({n}/3): {str(ex)[:160]}"
+    if res.get("already_up"):
+        other = next((r for r in pp.load(ctx) if r["id"] != leg["id"] and r.get("post_id") == res["post_id"]), None)
+        if other:       # a different post with the same words: not this leg's, so it is neither posted nor commented on
+            why = f"the same caption is already up as {res['post_id']} (leg {other['id']}): change a word or skip this one"
+            update(ctx, leg["id"], status="failed", last_error=why)
+            pp.log(ctx, leg["id"], "already-up", mode=mode, post_id=res["post_id"], by="runner")
+            return "NOT POSTED: " + why
     leg = update(ctx, leg["id"], post_id=res["post_id"], post_url=res.get("post_url", ""), status="uploaded",
                  attempts=int(leg.get("attempts", 0)) + 1, last_error="")
-    pp.log(ctx, leg["id"], "accepted", mode=mode, post_id=res["post_id"], url=res.get("post_url", ""), by="runner")
+    pp.log(ctx, leg["id"], "already-up" if res.get("already_up") else "accepted", mode=mode, post_id=res["post_id"], url=res.get("post_url", ""), by="runner")
     if adapter.supports_schedule:
         return schedule(ctx, leg, adapter, mode)
     return f"posted {leg['post_id']}" if confirm(ctx, leg, adapter, mode) else f"accepted {leg['post_id']}; not yet read back"
@@ -417,6 +424,54 @@ def run_selftest(base):
           yt["status"] == "posted" and json.loads(store_path.read_text())["uploads"] == uploads)
     tk = pp.find(pp.load(ctx2), "2026-11-11-tiktok-video")
     check("a hand platform's post is recorded on the creator's word", not pp.record_hand_post(ctx2, tk, "https://example.com/tt/9", "Creator A") and tk["status"] == "posted")
+    from adapters import instagram as ig
+    now = datetime(2026, 11, 11, 13, 0, tzinfo=timezone.utc)
+    recent = [{"id": "1", "caption": "A reel about\nthe week.", "timestamp": "2026-11-09T18:00:00+0000"}]
+    check("the same caption 2 days ago is found, line breaks aside", (ig.already_posted(recent, "A reel about the week.", now) or {}).get("id") == "1")
+    check("a caption that only starts the same is a new post", ig.already_posted(recent, "A reel about the week. Part 2.", now) is None)
+    check("the same caption 3 weeks ago does not stop a repost", ig.already_posted([dict(recent[0], timestamp="2026-10-20T18:00:00+0000")], "A reel about the week.", now) is None)
+    class Twin:     # an account where the words are already up under another leg's post
+        supports_schedule = False
+        def check_connection(self): pass
+        def whoami(self): return "x"
+        def upload(self, leg): return {"post_id": "AbCdEfGhIjK", "post_url": "", "already_up": True}
+    real_get, real_id = adapters.get, globals()["identity_problem"]
+    adapters.get, globals()["identity_problem"] = (lambda *a: Twin()), (lambda *a: None)
+    try:
+        said = post_one(ctx2, update(ctx2, tk["id"], post_id="", status="approved"), "live")
+    finally:
+        adapters.get, globals()["identity_problem"] = real_get, real_id
+    tk = pp.find(pp.load(ctx2), tk["id"])
+    check("a different post with the same caption is never recorded as posted under the other one's id",
+          said.startswith("NOT POSTED") and tk["status"] == "failed" and not tk.get("post_id") and not comment_due(tk))
+    calls, real = [], (ig.composio_exec, ig.public_url)
+    ig.public_url = lambda ctx, leg, field="file": "https://example.com/" + field
+    def pretend(answer):
+        def run(tool, args, account="", timeout=0):
+            calls.append(tool)
+            if tool == "INSTAGRAM_GET_IG_USER_MEDIA":
+                return answer
+            return {"id": "77", "permalink": "https://example.com/new"}
+        return run
+    fresh = [dict(recent[0], permalink="https://example.com/old", timestamp=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000"))]
+    leg = {"caption": "A reel about the week.", "file": "x.mp4"}
+    try:
+        ig.composio_exec = pretend({"data": fresh})
+        got = ig.ComposioInstagram(ctx, {}).upload(leg)
+        check("a reel already up is handed back and never posted twice", got["post_id"] == "1" and not any("PUBLISH" in c or "POST_IG_USER_MEDIA" in c for c in calls))
+        calls.clear()
+        ig.composio_exec = pretend({"data": []})
+        check("a new caption is posted", ig.ComposioInstagram(ctx, {}).upload(leg)["post_id"] == "77" and any("PUBLISH" in c for c in calls))
+        calls.clear()
+        ig.composio_exec = pretend({"message": "try later"})
+        try:
+            ig.ComposioInstagram(ctx, {}).upload(leg)
+            refused = False
+        except RuntimeError:
+            refused = True
+        check("an unreadable account refuses the post", refused and not any("PUBLISH" in c for c in calls))
+    finally:
+        ig.composio_exec, ig.public_url = real
     print(f"runner selftest: {len(fails)} failed" if fails else "runner selftest: all pass")
     return not fails
 

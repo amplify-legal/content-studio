@@ -2,7 +2,7 @@
 
 # The kinds: one sheet per kind of video
 
-> Taste is data. A tutorial, a masterclass, a short, a podcast and a live are judged by different bars, and an editor who treats them as one kind of video will cut a tutorial like a podcast. This folder keeps one sheet per kind: what that kind is for in the viewer's mind, the frame the creator sets, the opening, the pacing, the packaging, the CTA and where its edit rules live.
+> Taste is data. A tutorial, a masterclass, a short, a talking head, a podcast and a live are judged by different bars, and an editor who treats them as one kind of video will cut a tutorial like a podcast. This folder keeps one sheet per kind: what that kind is for in the viewer's mind, the frame the creator sets, the opening, the pacing, the packaging, the CTA and where its edit rules live.
 >
 > The sheets here are **starting defaults** from a working channel, each line written as a default with its reason. Keep, change or strike any line, and replace the reasons with your own receipts as they arrive. The `director` skill reads the kind's sheet before it asks its questions; `cut-review`, the content door, `shorts-editor` and `long-form-editor` read it first for any cut or recording of that kind.
 
@@ -13,10 +13,11 @@
 | Tutorial | To do one thing on their own data by the end, following you | 8 to 14 minutes (`content/frameworks/youtube-pillar.md`, Shape) | YouTube long form | `tutorial.md` | `content/taste/editing-rules.md`, `content/taste/editing-checklist.md` |
 | Masterclass | The whole job, end to end, one definitive resource | 45 to 90 minutes | YouTube long form | `masterclass.md` | same as tutorial, plus the assembly rule |
 | Short | One lesson, a lot of value, under 60 seconds | under 60 s (`content/taste/shorts-formats.md`) | YouTube Shorts, Instagram, TikTok, LinkedIn | `short.md` | `content/taste/shorts-formats.md`, `content/frameworks/short.md`, `content/taste/clip-bar.md` |
+| Talking head | You, on your own phone, with something new, useful or honest | about 60 s | YouTube Shorts, Instagram, TikTok, LinkedIn | `talking-head.md` | `content/taste/shorts-formats.md` |
 | Podcast | A conversation with a guest, the guest's world through your lens | about 25 to 45 minutes after the cut | YouTube, the podcast feed | `podcast.md` | `content/reference/podcast-edit.md`, `content/taste/podcast-hosting.md` |
 | Live | A conversation in front of a room, topics made tangible | 45 to 60 minutes live, cut to under 15 | a live platform, then YouTube | `live.md` | `content/reference/workshop-edit.md` |
 
-When a recording is none of these (a case study, a carousel, a written post), say so and read `content/frameworks/` instead. A sixth sheet is a question for your next kinds review, not a sheet yet.
+When a recording is none of these (a case study, a carousel, a written post), say so and read `content/frameworks/` instead. A seventh sheet is a question for your next kinds review, not a sheet yet.
 
 ## The sections every sheet has, in this order
 

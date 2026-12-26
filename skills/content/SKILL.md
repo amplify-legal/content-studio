@@ -78,7 +78,7 @@ Read what the intent touches, then say what you found in **at most 3 lines, with
 | "What should I record today" | `content/live.md`, `content/seeds.md`, `content/ideas.md`, `content/signal.md`, your recent analytics exports, the next 7 days of the calendar |
 | Ideation, or reviewing ideas | `content/ideas.md` and `content/seeds.md` (theirs) first, then `content/signal.md` (the machine's) |
 | Packaging, titles, thumbnails | `content/taste/thumbnails.md` and `content/taste/packaging.md` (the rules), `content/taste/packaging/` (the teardowns and `inbox.md`), `content/frameworks/youtube-pillar.md` |
-| A recording or a cut of a known kind (tutorial, masterclass, short, podcast, live) | `content/taste/kinds/<kind>.md` first, before the kind's edit file: what the kind is for, its frame, its opening, its pacing, its packaging, and the lines from review calls with their receipts. `content/taste/kinds/README.md` tells the kinds apart |
+| A recording or a cut of a known kind (tutorial, masterclass, short, talking head, podcast, live) | `content/taste/kinds/<kind>.md` first, before the kind's edit file: what the kind is for, its frame, its opening, its pacing, its packaging, and the lines from review calls with their receipts. `content/taste/kinds/README.md` tells the kinds apart |
 | A cut | The video's brief (its frame section first, then the vision handoff), `content/taste/editing-checklist.md`, `content/taste/editing-rules.md`, `content/taste/cut-feedback/` |
 | **Anything derived from a recording** (shorts, a re-cut, a waterfall off a tape) | **Watch the tape before the first question, not after.** See below. |
 | Numbers | `content/scoreboard.md` and your analytics exports |
@@ -171,11 +171,12 @@ Then do the retrieval work properly, and add a line to `content/live.md` so it s
 
 Name which one is running and why, in one line, before it runs.
 
-The install level in `content/setup/preferences.md` limits this table: `lite` has this skill plus `creator-profile`, `taste-builder`, `script-writer`, `post-writer` and `director`; `standard` adds `watch`, `long-form-editor`, `shorts-editor`, `cut-review`, `search-visibility`, `media-gen`, `design-dna`, `on-camera-board` and `content-waterfall`; `full` adds the `posting` skill and the routines. Before calling an engine, check its skill folder exists in `.claude/skills/`; when it does not, say which level installs it and carry on without it.
+The install level in `content/setup/preferences.md` limits this table: `lite` has this skill plus `creator-profile`, `taste-builder`, `script-writer`, `post-writer`, `director` and `explore`; `standard` adds `watch`, `long-form-editor`, `shorts-editor`, `cut-review`, `search-visibility`, `media-gen`, `design-dna`, `on-camera-board` and `content-waterfall`; `full` adds the `posting` skill and the routines. Before calling an engine, check its skill folder exists in `.claude/skills/`; when it does not, say which level installs it and carry on without it.
 
 | Engine | For |
 |---|---|
 | `taste-builder` | Building or growing the taste files every other skill reads. Run this before anything else in the pack |
+| `explore` | An idea bigger than 1 video (a series, a newsletter, a resource, a tool), thought through before anything is built |
 | `script-writer` | Scripts, in their voice, after the interview |
 | `post-writer` | Written posts, from approved material only |
 | `watch` | Actually watching a video: frames plus transcript together |

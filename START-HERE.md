@@ -53,6 +53,12 @@ Run `.claude/skills/creator-profile/SKILL.md`, "Keeping it current": open only t
 
 Run `.claude/skills/content/SKILL.md`. It is the one door. Read `content/profile/summary.md` and their taste files before your first question and never ask something a file already answers.
 
+**If they are new to making videos, or film on a phone**, start with `content/reference/start-with-these.md` (in this repo: `reference/start-with-these.md`). Offer the 2 or 3 lessons that fit what they just showed you, never all 16 at once.
+
+## Situation 2a: they have an idea that is bigger than 1 video
+
+A series, a newsletter, a free resource, a new tool, "should I...". Run `.claude/skills/explore/SKILL.md`: 5 short stages, stopping after each. One video's idea stays with the content door.
+
 ## Situation 2b: they are about to record
 
 Run `.claude/skills/director/SKILL.md` before the camera turns on. It asks only what the brief has not answered, prints the must-dos that bear on this video, and writes the answers into the brief as the frame. Every later step (the edit, the cut review, the shorts) reads that frame and the kind's sheet in `content/taste/kinds/` first.
@@ -116,11 +122,11 @@ They perform this check, not you. A self-review that comes back green proves not
 
 | Path in this repo | Installed to | For |
 |---|---|---|
-| `skills/` | `.claude/skills/` | 16 skills, one folder each; which ones depend on the level (`skills/creator-profile/reference/levels.md`) |
+| `skills/` | `.claude/skills/` | 17 skills, one folder each; which ones depend on the level (`skills/creator-profile/reference/levels.md`) |
 | `skills/creator-profile/` | `.claude/skills/creator-profile/` | The deep dive; it writes `content/profile/` |
 | `skills/posting/` and `posting/` | `.claude/skills/posting/` and `posting/` at the project root | Posting by machine, `full` only; the plan is `content/posting/plan.jsonl`, the log `content/posting/log.jsonl`, the config `content/posting/config.json` |
 | `scripts/` | `scripts/` | Render discipline, the verify loop, the copy check, the video server |
-| `reference/` | `content/reference/` | How the system fits, the edit runbooks, the lessons |
+| `reference/` | `content/reference/` | How the system fits, the edit runbooks, the lessons, and `start-with-these.md` for a beginner |
 | `reference/edit-lab/` | `content/reference/edit-lab/` | The edit lab book: how each technique was got to work and what failed |
 | `reference/PRINCIPLES.md` | `content/PRINCIPLES.md` | The constitution |
 | `reference/frameworks/` | `content/frameworks/` | Shapes for a short, a pillar video, a carousel, a brief |

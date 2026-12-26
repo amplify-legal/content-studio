@@ -93,6 +93,16 @@ email, and the equivalent is a short piece with subheadings the reader can skim.
 
 ---
 
+## The caption under a video
+
+- **What is at stake, then an open question the clip answers, then the 1 insight.** On a podcast clip, add 1 thing that makes people curious about the guest. A quote and a name is not a caption.
+- **Use sentences the creator says on that recording.** Words may be left out, none added. Write next to each sentence the time it is said, so it can be checked.
+- **Cut a line that is only a clever closing about yourself.**
+- **Never point at the picture** ("see the image above"). They can see it.
+- The creator reads the final words even when they already approved the video.
+
+---
+
 ## Native video posts
 
 **LinkedIn.** A video uploaded to the feed (rather than a link to it elsewhere) has 4 traps, each

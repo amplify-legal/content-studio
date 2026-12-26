@@ -52,7 +52,7 @@
 Starting points; confirm or strike each with your own receipts:
 - **Faces fill the frame and use the space.** The face box spans the full width; chin, neck and collar inside; nobody a circle; nobody under about 300px.
 - **The hook says the topic before the first word.**
-- **Speech sped up 1.1x to 1.25x.**
+- **Speech sped up: 1.1x at least, 1.25x at most.**
 - **Blur only on the bottom 15%, none with several people stacked.**
 - **The name and credit right and readable; the credit beside a guest is their own firm.**
 - **Keep the whole bit: the setup and the joke.**

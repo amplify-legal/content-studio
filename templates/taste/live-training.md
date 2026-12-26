@@ -22,6 +22,15 @@
 
 - Quick value every 5 minutes and touch everything lightly, or fewer topics each gone deep? One host leaned each way.
 
+### From the debrief of a real live (added 2026-12-25)
+
+- **Open with the title and what the hour covers**, not with what your company does.
+- **Rehearse the first 30 seconds twice, out loud**, before going live.
+- 2 hosts sit with their chairs at 45 to 60 degrees to each other, so each can still turn to the camera.
+- Far less text on the slides, real photographs instead. The detail goes on your run sheet. A recap slide stays.
+- Each section runs in the same order: the problem, 1 real example with its number, what fixed it, how the viewer tells whether it applies to them.
+- **A live is not ready until the platform itself shows your stream tied to your event.** Check it there before you tell anyone it is ready, and read the event page back within 60 seconds of going live. Never change the streaming route on the day: a new setup gets a private run on another day first.
+
 ## Retro
 
 Dated entries after each live: what to replicate, what changes next time.

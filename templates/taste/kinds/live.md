@@ -44,7 +44,7 @@ A conversation in front of a room, usually with a co-host, where a few topics ar
 
 - `content/reference/workshop-edit.md` (the sub-15 composition, the traps, the per-pass lessons) and `examples/workshop-edit/` as the pipeline.
 - **The full-resolution frame check** for attendee faces, name labels and private UI on every pulled frame (`must-dos.md` row 20; `cut-review`).
-- **A workspace screen going on camera is rebuilt clean and recorded, never blurred in motion.** Why: blurring a moving recording has leaked faces and a private list between sampled frames.
+- **Your own screen going on camera is rebuilt clean, or blurred and then rechecked**: read at 1 second or finer, every scroll, app switch and mask edge at 250 ms, by somebody who placed none of the masks, and a person looks before it ships. Why: blurs that nobody rechecked have leaked faces and a private list between sampled frames.
 
 ## 8. Rules
 

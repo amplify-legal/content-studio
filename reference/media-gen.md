@@ -43,6 +43,8 @@ python3 .claude/skills/media-gen/scripts/media_gen.py image --prompt "..." --slu
 python3 .claude/skills/media-gen/scripts/media_gen.py image --prompt "..." --via mixroute            # force the gateway
 ```
 
+**Check what your Google credit pays for.** Google's free-features page says the $300 welcome credit can't pay for Gemini platform (formerly Vertex AI) services when the trial or paid upgrade started on or after 16 November 2026, nor for the Gemini API in AI Studio (https://docs.cloud.google.com/free/docs/free-cloud-features, read 25 December 2026). Seen once, on 1 project: text models answered and every image model returned 403. The cause was not proven. A 403 can also be an API that is not enabled, a missing role or a model your project cannot use, so check those and that page.
+
 ### The wallet guard
 
 The dangerous failure here is not an error. It is **quietly paying cash for what another balance already covers.** That happened once for 6 renders on a stale token, and the line saying so scrolled past unread. So for `nano-banana-pro`, **when a Google project is configured** and its route is unreachable, the script refuses and prints the reauth command instead of switching:

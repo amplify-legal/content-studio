@@ -94,7 +94,7 @@ Every row is a real failure on a real long recording, with what it cost. This is
 | **Hand-editing blur windows off an audit list** | Removing the false-positive windows by hand then dropped a window covering a genuinely open sidebar listing 15 private conversation titles. **Derive the windows**: OCR each band at 2fps across every kept second and emit a window only where private text is actually legible. On that tape: 7 windows totalling 70 seconds, against a hand list carrying 142 seconds of blur over a closed sidebar. |
 | **Sampling an exposure check every 5 seconds** | A 1.8 second exposure of a private list survived an OCR sweep at 5 seconds. **Exposure checks sample at 1 second or finer.** |
 | **A deck carries the audience it was built for** | A talk recorded for one profession was condensed for another. The spoken vocabulary screened clean, 0 hits across all 10 units. One phrase survived anyway because it was **never spoken**: it was printed on a slide and on screen for 11 seconds. Screen the pixels as well as the words. |
-| **Your own workspace blurred in a moving recording** | Every blur failure above applies to it. When your own screen, an app or a dashboard has to appear on camera, rebuild the page clean (people replaced by who they are, clients removed, figures replaced by ones of the same shape), read its rendered text and its HTML comments, and record the rebuild. Attendees cannot be rebuilt, so for them the blur stays. Full rule: `content/reference/lessons.md`, rule 9. |
+| **Your own workspace blurred in a moving recording** | Every blur failure above applies to it. When your own screen, an app or a dashboard has to appear on camera, either blur the names and have every blurred stretch rechecked by somebody who placed none of the masks, or rebuild the page clean (people replaced by who they are, clients removed, figures replaced by ones of the same shape), read its rendered text and its HTML comments, and record the rebuild. Attendees cannot be rebuilt, so for them the blur stays. Full rule: `content/reference/lessons.md`, rule 9. |
 
 ### The cut and boundary errors
 
@@ -224,3 +224,20 @@ The creator settled these in one sitting when an editor took over the long-form 
 8. **The description opens with 1 to 2 sentences of about 20 searched words, then the creator's links, then the guest's.**
 9. **When the creator edits a take themselves, the combined master is where the launch session can find it before launch day.** A launch session that cannot find it says so in its first line. Why: once the creator's own master never reached the editing machine, the intro was found missing a week later, and cut-review never ran on the cut that went out.
 10. **Every episode is the editor's unless the creator names it as theirs**, and the plan says whose it is.
+
+---
+
+## Part 7: what 2 more long videos taught (added 2026-12-25)
+
+A 42-minute masterclass and a 10-minute comparison. The method behind each line is in `content/reference/edit-lab/`.
+
+1. **Order of work for a recording made in many clips.** Read every clip's words. Keep only lines said to the viewer. Propose the running order from what is said, and let the creator place the loose pieces. Cut the restarts, then the quiet. Transcribe the cut and read it again. Only then add graphics.
+2. **Something visual every few seconds, to the last minute.** Work from the script: number it, name it, show it. The face full frame when the point is personal, the screen when the words are about the screen.
+3. **When you list things, each one gets its number and a few words on screen.**
+4. **Every on-screen word sits in a box, and labels come back every time their layout does.**
+5. **The spot being named on a screen is highlighted**, unless the speaker's mouse is on it.
+6. **The creator's own chapter numbers are the ones on their board or slides**, never worked out from the transcript.
+7. **The room comes out of the voice before anything else is mixed**, and the setting is picked by ear from versions of the same minute.
+8. **Private screens are blurred name by name, then cleared by somebody who placed none of the blurs, then by a person.** After every new export, recheck the spots that leaked before.
+9. **Rendering in pieces:** when 1 sentence changes, render only the pieces it touches, and check that no cached piece still holds the old picture.
+10. **The feedback list gets answered line by line**: each note marked done, with the second in the new file where it can be seen.

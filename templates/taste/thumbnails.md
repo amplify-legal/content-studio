@@ -76,6 +76,38 @@
 - **An edit the creator asks for changes only what they named, and a pixel diff proves it** (2026-09-23 on a working channel, ported 2026-11-07). The edit is made on the exact file they picked, never a fresh render of it. Before it is shown, a diff against the picked file shows every changed pixel inside what they named (a capital letter in a headline: every change inside the headline line, 0 changed pixels anywhere else). Re-render the untouched source first and check it comes back byte-identical, so the diff is the edit and nothing else.
 - **A model twin of a real frame that changed an eye, a mouth, a tilt or the framing is not offered.** On one round 6 polished twins were built from real frames and every one moved something on a face; all 6 stayed in the build folder and the real frames went on the board (2026-11-05).
 
+### Lessons from a masterclass round of 60 builds (added 2026-12-25)
+
+- **Start from your own click numbers, not from old boards.** The first 42 candidates missed. Reading click-through per video (YouTube Studio, Advanced mode) changed the brief in 1 line: the 3 best performers shared 1 word and 1 real logo.
+- **A screenshot on a thumbnail is a designed object, never a pasted frame.** Crop to the part that tells the story, redraw its labels at about twice the size, clean the card on its own.
+- **It has to make the point.** On a before-and-after, the "before" side shows the pain (a wall of text), not a screen that looks easy.
+- **The image model gets the object, never the face.** 2 of 2 renders that were told to keep the face redrew it. 2 of 2 renders of the card alone kept every word. Clean the card with the model, then place the real photo on top in code.
+- **A variation keeps the style that was picked and changes only the thing that was named.** Prove it with a pixel comparison. That is what let 8 rounds land in 6 hours.
+- **Bigger words, bigger person, less empty space.** The note came back on nearly every round.
+- **People choose by reacting to pictures.** Show 2 labelled takes of each ask and take the prose that comes back; a "which of these 2?" question in the middle of a round gets skipped.
+- **When you do not recognise a logo or a product they name, ask for a link.** 1 guess put the wrong logo on 4 builds.
+- **No face is a real option.** Test it against your face version instead of arguing about it: first the ones with your face, then the ones without, then the titles.
+- **The title says what you really recommend, with an active verb.** A title that promises something you would not advise ("run it with no humans") is out, however well it might click.
+
+- **Use the whole picture.** With a quarter of the frame empty beside the person it reads small in the feed. Look at all 4 edges: the person runs to the edge, words and icons fill the rest, and only the bottom right corner stays clear for the video's time stamp.
+- **1 reference creator per option.** 2 creators' styles mixed in 1 picture was turned down on sight.
+- **The headline is centred in its own free space** and never crosses the head. Look at the picture at full size before you show it.
+
+### What strong thumbnails had in common (71 pictures counted, 2026-12-24)
+
+Long videos that got at least 2 times their own channel's median views (most of them far more), on 43 channels in 3 groups: AI, business, and 1 specialist profession. Counts of what is in the picture, not proof of why it worked.
+
+| | AI channels (29) | Business channels (15) | Specialist channels (27) |
+|---|---|---|---|
+| Shows a real face | 15 | 13 | 26 |
+| Middle number of words on the picture | 4 | 3 | 8 |
+| An arrow | 9 | 3 | 3 |
+
+- **The picture and the title do different jobs.** On 12 of the 15 business thumbnails the title carries the topic and the picture carries a short reaction or verdict that is not in the title.
+- **1 word or 1 line in a contrast colour or a box**, on 26 of the 71.
+- **The product's real logo, large, is the subject**, on 28 of the 71.
+- **A format worth trying: 2 well-known logos with a plus between them**, 2 words on top, 1 of them in a coloured box, no face.
+
 ### Sizes
 
 - YouTube thumbnail: 1280x720.

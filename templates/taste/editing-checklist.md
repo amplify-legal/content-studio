@@ -22,6 +22,15 @@
 12. **The best part is in the cut, and reached fast.**
 13. **Every section boundary has a bridge.** A jump from one idea to the next with no spoken or shown transition fails, and so does a join where a removed section broke a count or a promise (see `editing-rules.md`).
 14. **Sync is checked against the original tape**, never against the previous cut (both can carry the same fault).
+15. **Nothing is said twice.** Read the kept words for double takes, a word repeated at a join, and half words (`scripts/cut_words_check.py`, installed at standard; it needs a word-timed transcript).
+16. **No dead space at a cut.** Somebody is talking on both sides of every join; nobody looks at the camera in silence.
+17. **On a long video, every piece of on-screen text sits in a box.** Loose text is a fix, with its timestamp.
+18. **On a screen recording, the spot being named is highlighted** unless the speaker's own mouse is on it.
+19. **Nothing sits still for over 20 seconds**, the last minute included. List each stretch.
+20. **One clear question per short**, on the card and in the cut.
+21. **Every name in the captions is spelled right**, read against a list of the people, companies and products on the tape.
+22. **The first frame is clean**: nothing in shot that is not the subject.
+23. **Nothing covers a face**, checked on every frame an overlay is up, not on 1 still.
 
 ## Mine
 

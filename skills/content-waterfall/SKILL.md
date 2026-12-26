@@ -274,6 +274,22 @@ newsletter post follows 1 to 7 days later.
 **Every cut goes through `cut-review` before it is put in front of the creator**, whatever
 question is still open about it. The open question rides with the review; it never replaces it.
 
+### Step 3b. Keep the score, so nothing is quietly skipped
+
+A look back at 10 long videos in a row found that none had received the whole chain, because nothing kept count. So:
+
+- **1 list per long video of every piece it is owed**, each with its state, who has it and where the file is. A piece nobody built shows on the review page as not built, never as a gap nobody mentions.
+- **Read the tape once, first, into 1 map**: the strongest lines with their times, what was promised on camera, the people named, what must not go out. Every chain works from that map.
+- **Every quote is checked against the tape.** Search the transcript within about a minute of the time the draft gives; a quote that isn't there comes out.
+- **Each piece says its own weak spot in 1 line**, so the creator knows where to look.
+- **The shorts moments go to the creator in tape order, unranked**, about 8 to 20 for a 20 to 45 minute recording.
+- **1 ask per message**, in anything sent to a person.
+- **Whoever built a piece does not review it.**
+
+### Step 3c. The launch, for a tutorial or a masterclass
+
+At least 3 teases on different days in the week before, everything for launch day ready before you press publish, and the follow-on pieces dated for 4 weeks (`content/taste/must-dos.md` row 25). Start the launch words from the creator's own story of why they made it, asked out loud; a description of what the video contains is not a launch.
+
 ### Step 4. Never pitch inside the story
 
 A story ends where the problem lands. The call to action lives somewhere else, at the placement

@@ -21,6 +21,12 @@ skipped, and a skipped checklist is worse than a short one.
       `1,000,000` not `1.000.000`, and the right date order on screen)
 - [ ] Nothing under 44px when read at phone size (render a frame at 375px wide and read it)
 - [ ] No spelling errors in any card, lower third or title
+- [ ] **Names in the captions read against a list** of the people, companies and products on the
+      tape. A name that sounds like a common word is the one that slips through
+- [ ] Long form: every piece of text sits in a box (a podcast's own caption style excepted)
+- [ ] Screen recordings: the spot the speaker names is highlighted, unless their mouse is on it
+- [ ] Shorts: 1 clear question on screen, never 2 folded into 1
+- [ ] No overlay touches a face on any frame it is up
 - [ ] **Spoken options appear on screen.** Whenever the speaker says "path A or path B" or
       "you have 3 options", the options show up as a few words, animated if there is
       bandwidth. Grep the transcript for "option A / path A / 2 options / 3 options /
@@ -30,6 +36,11 @@ skipped, and a skipped checklist is worse than a short one.
 
 ## Structure
 - [ ] Opening is on camera, 0:00 to 0:05
+- [ ] The first frame is clean: no desk edge, no clutter, nothing that is not the subject
+- [ ] The first seconds match the opening the brief asked for
+- [ ] No stretch over 20 seconds with nothing changing on screen, the last minute included
+- [ ] The screen is up when the words are about the screen; the face is full frame only when
+      they are not
 - [ ] Step arrows or progress markers present on tutorials, so a viewer scrubbing knows the
       shape
 - [ ] Every visual change is purposeful. No cut, zoom or card without a reason, and motion
@@ -43,6 +54,12 @@ skipped, and a skipped checklist is worse than a short one.
 - [ ] Loud moments tamed (check `volumedetect` max_volume)
 - [ ] Music bed sits under the voice, not over it
 - [ ] No clipped word at the head or tail of any cut
+- [ ] Nothing said twice, no half words, the last word whole
+      (`python3 scripts/cut_words_check.py <words.json> --duration <seconds>`)
+- [ ] No cut lands inside a word (`--pieces` with the cut list), heard again on the rendered file
+- [ ] No quiet over about 0.1 s at a join between 2 lines
+- [ ] Each speaker listened to on their own for room echo. A loudness meter cannot hear a room
+- [ ] A short runs at 1.1x or faster (up to 1.25x), judged at the render's own speed
 - [ ] Transition sounds land in a pause at a real screen change, never mid-word, and every
       one is a real recorded sound (no synthesised pop or click baked into a piece's start)
 

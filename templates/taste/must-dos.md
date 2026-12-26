@@ -71,6 +71,12 @@ The answer is a page, not a chat reply: pickups to shoot now, things that can be
 |---|---|---|---|
 | 24 | **Every person the piece names, quotes or shows hears from you the day it goes live, with the links, so they can share it with their network.** One message per person per piece, never per platform, on the channel you already use with them. Why: a guest quoted in 3 pieces in 2 days was never told, and nothing in the plan could record whether they had been. | <...> | Rule |
 
+## G. Before a tutorial or a masterclass goes live
+
+| # | The must-do | Where it came from | Rule or guideline |
+|---|---|---|---|
+| 25 | **It is teased first, and every channel is ready before you press publish.** At least 3 teases on different days in the week before: a post in your words saying what is coming and which day, a teaser short, personal messages the day before to people it would help. Then every launch-day post and the list of who to tell, ready. Then the follow-on pieces dated for the 4 weeks after. Say the day, never the hour, because an hour slips. Why: a look back at 9 launches in a row found none had been teased, and one had its teaser shorts go out the day after. | <...> | Rule |
+
 ## Not must-dos yet, yours to rule
 
 - <a line one ruling away from this list, with the open question>

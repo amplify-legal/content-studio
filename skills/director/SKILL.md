@@ -51,6 +51,8 @@ One structured question call (if your harness has a structured question tool, us
 
 **Somebody else in the room** (an editor or producer on set, or "page" in the ask): skip the chat question, build the page in step 6, and come back for the answers afterwards.
 
+**Then the analogy, on every kind but a podcast.** For each main point, ask the creator for theirs first ("What is this like, in your viewer's day?"), sharpen it once, and write their words beside the point. Your own ideas come second and are labelled as yours (`content/taste/director.md`, "Your analogy, asked before one is offered").
+
 ## 4. Write the frame into the brief
 
 Under `## The frame (director, asked before the record)`:

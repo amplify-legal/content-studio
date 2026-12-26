@@ -53,6 +53,10 @@ A guest's world through your lens. Every guest is also a possible customer, a re
 - A lesson from a real cut: music is always louder than you think. Set it low, then lower it again, and keep music out from under a laugh.
 - A default: post episodes in the order they were recorded, oldest unposted first.
 
+- A lesson from a real cut: **every book, site, show or tool the guest names appears on screen when it is said**, as the real thing (the cover, the page), never only as a link. Make a pass for mentions before the final render.
+- A lesson from a real call: **shorts come from follow-up questions.** While the guest talks, listen for the one follow-up that would make this a short ("tell me more about that, for somebody who is just starting"). A guest will often hand you the opening.
+- A guest who looks away from the camera is fine; it can read as authority.
+
 ## 8. Rules
 
 Your rulings, dated, with receipts. Only a person moves a line here.

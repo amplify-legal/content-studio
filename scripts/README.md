@@ -1,12 +1,13 @@
 # scripts
 
-11 scripts, installed to `scripts/` in your project and run from your project root. Standard library Python and bash only, nothing here needs a key, and nothing here sends anything anywhere.
+12 scripts, installed to `scripts/` in your project and run from your project root. Standard library Python and bash only, nothing here needs a key, and nothing here sends anything anywhere.
 
 | Script | What it does | Offline proof |
 |---|---|---|
 | `copy_check.py` | Checks copy before it ships: always-on form rules (no em dashes, no bare `host/path` link without `https://`), an editable table of banned phrases and claims, optional rules under `--strict`, and an advisory voice tier (the 4 machine constructions plus 5 AI tells) that never fails a run | `--self-test` |
 | `first_taste_check.py` | The check after your first taste-file sitting: the file exists, 3 separate entries, 3 passages in your own words, a rule written under them, no template brackets left | run it on your file |
 | `verify_loop.py` | Render, check, repair from a bounded table, render again, and wake a model only for what a script cannot settle. Drives the 4-file build convention; `--scaffold` writes stubs | `--selftest` |
+| `cut_words_check.py` | Reads the words of a cut, with their times, for what a silence check cannot see: something said twice, half words, an opening too tight or too fast, a clipped last word, a cut that lands inside a word (`--pieces`), and words lost in the render | `--selftest` |
 | `render_detached.sh` | Runs a long job outside the conversation: its own process session, keep-awake, memory gate, runaway-file guard, 60 second status trail, one retry, `stop` for the whole process group | |
 | `render_queue.sh` | Several long jobs overnight, one at a time, each behind the preflight and the strict memory gate | |
 | `render_preflight.sh` | Before a long job: free disk first, ffmpeg present, a lint for any `-loop` image input with no output `-t`, plus your own `RENDER_PREFLIGHT` check | run it |

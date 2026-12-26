@@ -100,7 +100,7 @@ Run the lite block. Then the standard block if your level is `standard` or `full
 ```bash
 cd ~/my-content
 mkdir -p .claude/skills scripts content/reference content/frameworks content/taste content/setup content/profile outputs
-for s in creator-profile content director post-writer taste-builder script-writer; do cp -R ~/content-studio/skills/$s .claude/skills/; done
+for s in creator-profile content director post-writer taste-builder script-writer explore; do cp -R ~/content-studio/skills/$s .claude/skills/; done
 cp ~/content-studio/scripts/copy_check.py ~/content-studio/scripts/first_taste_check.py scripts/
 cp ~/content-studio/reference/*.md content/reference/
 cp -n ~/content-studio/reference/PRINCIPLES.md content/PRINCIPLES.md
@@ -115,7 +115,7 @@ cp -n ~/content-studio/templates/brand.md content/brand.md
 cd ~/my-content
 mkdir -p content/videos
 for s in watch long-form-editor shorts-editor cut-review search-visibility media-gen design-dna on-camera-board content-waterfall; do cp -R ~/content-studio/skills/$s .claude/skills/; done
-for f in render_detached.sh render_preflight.sh render_status.sh serve_outputs.py yt_download.sh seo_updates.py; do cp ~/content-studio/scripts/$f scripts/; done
+for f in render_detached.sh render_preflight.sh render_status.sh serve_outputs.py yt_download.sh seo_updates.py cut_words_check.py; do cp ~/content-studio/scripts/$f scripts/; done
 cp -R ~/content-studio/reference/edit-lab content/reference/
 chmod +x scripts/*.sh .claude/skills/*/scripts/*.sh 2>/dev/null
 ```
@@ -145,7 +145,7 @@ ls content/taste | head -40
 ls content/taste/kinds
 ```
 
-The first prints 6 folders at lite (`content`, `creator-profile`, `director`, `post-writer`, `script-writer`, `taste-builder`), 15 at standard (adding `content-waterfall`, `cut-review`, `design-dna`, `long-form-editor`, `media-gen`, `on-camera-board`, `search-visibility`, `shorts-editor`, `watch`) and 16 at full (adding `posting`). The second prints the taste templates. The third prints 6 kind files (`README.md`, `live.md`, `masterclass.md`, `podcast.md`, `short.md`, `tutorial.md`).
+The first prints 7 folders at lite (`content`, `creator-profile`, `director`, `explore`, `post-writer`, `script-writer`, `taste-builder`), 16 at standard (adding `content-waterfall`, `cut-review`, `design-dna`, `long-form-editor`, `media-gen`, `on-camera-board`, `search-visibility`, `shorts-editor`, `watch`) and 17 at full (adding `posting`). The second prints the taste templates. The third prints 7 kind files (`README.md`, `live.md`, `masterclass.md`, `podcast.md`, `short.md`, `talking-head.md`, `tutorial.md`).
 
 At standard and full, also: `ls content/reference/edit-lab` prints the 6 edit lab files (`README.md`, `captions.md`, `motion.md`, `picture.md`, `privacy-and-pipeline.md`, `sound.md`). At full, `ls routines` prints the routine files, `content-briefing.md` and `posting-refresh.md` among them, and `ls posting/scripts` prints `plan.py`, `runner.py`, `watch.py` and the `adapters` folder.
 
@@ -379,18 +379,19 @@ python3 .claude/skills/watch/scripts/transcript.py --self-test
 python3 .claude/skills/watch/scripts/watch.py --self-test
 python3 .claude/skills/creator-profile/scripts/profile_check.py --selftest
 python3 scripts/seo_updates.py --selftest
+python3 scripts/cut_words_check.py --selftest
 bash scripts/render_preflight.sh
 ```
 
-**Check it:** each Python line ends in a pass line (`60/60 cases pass`, `all pass`, `PASS`, `selftest passed`, `11 cases pass`, `6 cases pass`, `16/16 cases pass`, `0 failed`). The preflight prints free disk and whether ffmpeg is found; `preflight: REFUSED` with under 25 GB free is the gate working, so clear space and run it again. None of them needs a network or a key.
+**Check it:** each Python line ends in a pass line (`60/60 cases pass`, `all pass`, `PASS`, `selftest passed`, `11 cases pass`, `6 cases pass`, `16/16 cases pass`, `0 failed`, `16/16 cases pass`). The preflight prints free disk and whether ffmpeg is found; `preflight: REFUSED` with under 25 GB free is the gate working, so clear space and run it again. None of them needs a network or a key.
 
-If you installed Playwright in step 9, add the page check's own test. It renders 19 small pages in a headless browser and takes about 2 minutes:
+If you installed Playwright in step 9, add the page check's own test. It renders 21 small pages in a headless browser and takes about 2 minutes:
 
 ```bash
 python3 .claude/skills/design-dna/scripts/page_check.py --self-test
 ```
 
-It ends `self-test: 19 of 19 fixtures behave as expected`.
+It ends `self-test: 21 of 21 fixtures behave as expected`.
 
 **If one fails,** paste the whole output into Claude Code and ask it to read `TROUBLESHOOTING.md` first.
 
@@ -501,7 +502,7 @@ Plus the 3 posting self-tests from step 16, and the example pipeline's from step
 3. Its self-tests.
 4. Rewrites `level:` in `preferences.md` and adds a dated line to `upgrades:` (for example `upgrades: 2026-02-03 lite to standard`).
 
-**Check it:** `ls .claude/skills | wc -l` prints 15 at standard and 16 at full, and `python3 .claude/skills/creator-profile/scripts/profile_check.py --preferences content/setup/preferences.md` passes.
+**Check it:** `ls .claude/skills | wc -l` prints 16 at standard and 17 at full, and `python3 .claude/skills/creator-profile/scripts/profile_check.py --preferences content/setup/preferences.md` passes.
 
 **Down: "take me back to lite" or "back to standard".** Nothing is deleted.
 

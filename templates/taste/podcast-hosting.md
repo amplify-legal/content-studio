@@ -88,6 +88,16 @@ A block whose label names what it IS gets cut or renamed to what you DO with it.
 - Delivered as a file as early as the facts allow, never minutes before.
 - **A replacement supersedes its predecessor in the same turn.** Rename the old one `_superseded-<name>`. Two readable docs for one recording is the failure.
 
+### After you stop recording (the last block of every run sheet)
+
+Stay on for a few minutes once the recording has ended. People are relaxed then, and it is the easiest moment to ask:
+
+1. What they thought of the conversation, and what they would change.
+2. Whether somebody comes to mind who would make a good guest, and if they would make the introduction.
+3. Something about their own work that you really want to know, which stays between the 2 of you.
+
+Offer something back too, for example an introduction to a past guest. Write any names down the same day.
+
 ### Guest mode (when you are the guest)
 
 You do not control the arc, so do not build one. The kit: your first 60 seconds written verbatim (same 3-version, sourced discipline), a story bank with the numbers and anonymity already applied, the 2 or 3 lines you want to exist as clips, and a do-not-say list with replacement wording. Research the show, not the host: what it has already covered decides what you add.

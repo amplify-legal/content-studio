@@ -23,18 +23,20 @@ Teach something and deliver a lot of value in under 60 seconds. A useful framing
   - A full-screen title card held for 3 to 4 seconds felt awkward and marketing-like, and was dropped.
   - A line strong enough can go first even if it gives away the punchline before the setup: the aha line, then the question, then the full answer, the guest's introduction at the end.
   - A hook title names who the guest is when the viewer would not know.
+  - **One clear question per short.** A question on screen has 1 question mark and no "and" joining 2 asks. When the host asked 2 things at once, show and keep only the half the answer answers.
 
 ## 4. Pacing and length
 
 - **Under 60 seconds unless the moment really deserves more, the arc of the story kept whole, snappy.**
-- **Every visual change carries information**; the cards hold the visual argument, the captions hold the words (`frameworks/short.md`). Music ducks under voice; sound effects only on real transitions.
+- **Every visual change carries information**; the cards hold the visual argument, the captions hold the words (`frameworks/short.md`). Music sits under the voice; sound effects only on real transitions.
 - A third party on the tape who is not seen, heard or named needs no consent; where their speech makes the short better, keep it and change the pitch of their voice only (`cut-review`, standing rule 3).
 - Lessons from real review rounds:
-  - Speech at about 1.1x to 1.25x.
+  - **Speed: 1.1x is the floor, 1.25x the top.** Nothing goes out at 1.0x; somebody who talks very slowly gets 1.25x. (It came up on 4 different review days.) Judge the pace at the render's own speed: reviewing at 1.5x hid 3 slow ones.
   - A card is on screen only while it animates with purpose; a card that sits still too long reads as static.
   - A real transition on every scene change.
   - Keep the whole bit. A short that cuts the speaker halfway through the joke has cut the best part.
   - One clear purpose per short. A short that is all over the place is recut, not polished.
+  - **On a podcast short, the host is on screen for at least 2 seconds**: the question, a reply, a real reaction, or a split screen, never a filler shot. A short of the guest alone was sent back twice.
   - Context first: a short that drops the viewer into the middle of a conversation loses them. A few seconds of who the guest is, and the surprising fact about them, buys the rest.
   - Never the same clip twice in a row: an opening line that plays again inside the answer reads as a mistake (more from that round in `shorts-formats.md`, "Lessons from a fifth review round").
   - A candidate, not a rule yet (heard twice on review calls): a follow-up short made because an earlier short took off gives the audience what its comments ask for, usually the why behind the first one.
@@ -62,6 +64,7 @@ Teach something and deliver a lot of value in under 60 seconds. A useful framing
 - `content/taste/shorts-formats.md` (the safe frame: nothing that matters in the top 12% or the bottom 22%, the right side dead from halfway down, captions in their band), `content/frameworks/short.md`, `content/taste/clip-bar.md`. `shorts-editor`'s `check_safe_area.py` is a hard gate.
 - **Clips are picked by a person, never auto-selected** (`frameworks/short.md`, the input contract).
 - **A short goes on the posting plan only after the creator has seen it or `cut-review` has cleared it.**
+- **Record it as a short when you can.** A dedicated short, with 2 or 3 takes of the hook, beats a clip lifted from a long video. One working channel now leans toward recording the short first and the long video after: rough thoughts can be cut away without breaking anything, and you learn which angle people want (a leaning, not a rule). A quick lesson has its own shape in `content/taste/teach-in-60.md`.
 - A lesson from a real review round: no sharp peaks in a voice, and noise and echo cleaned before the short is cut, not after.
 
 ## 8. Rules

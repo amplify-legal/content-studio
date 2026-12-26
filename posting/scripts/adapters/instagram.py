@@ -8,15 +8,51 @@ in October and November 2026:
     INSTAGRAM_POST_IG_USER_MEDIA         ig_user_id, media_type REELS, video_url (public), caption, share_to_feed, cover_url
     INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH ig_user_id, creation_id, max_wait_seconds
     INSTAGRAM_GET_IG_MEDIA               ig_media_id, fields permalink
-    INSTAGRAM_GET_IG_USER_MEDIA          the read-back: is the media id among your recent posts
+    INSTAGRAM_GET_IG_USER_MEDIA          before a post: did this caption already go up; after it: is the media id there
     INSTAGRAM_POST_IG_MEDIA_COMMENTS     ig_media_id, message (the full-video link)
 
 Limits the live system worked to (from its research, not re-checked here): Reels 3 s to 15 min, audio at 48 kHz at
 most, caption 2,200 characters, a Reel over 3 minutes is not shown to non-followers.
 """
 import json, re
+from datetime import datetime, timedelta, timezone
 
 from .base import Adapter, Unsupported, composio_connection, composio_exec, public_url
+
+
+SAME_CAPTION_DAYS = 14
+
+
+def _posts(res):
+    """The list of posts inside a read's answer, or None when the answer holds no list (never read as "no posts")."""
+    if isinstance(res, list):
+        return res
+    if isinstance(res, dict):
+        for key in ("data", "media", "items", "response", "response_data"):
+            if key in res:
+                got = _posts(res[key])
+                if got is not None:
+                    return got
+    return None
+
+
+def already_posted(posts, caption, now=None):
+    """The recent post that carries this exact caption, or None. The whole caption is compared, spaces and capitals
+    aside, never its start: 2 reels posted on purpose can share a first line. An empty caption never matches."""
+    want = " ".join((caption or "").split()).lower()
+    if not want:
+        return None
+    oldest = (now or datetime.now(timezone.utc)) - timedelta(days=SAME_CAPTION_DAYS)
+    for post in posts:
+        if " ".join((post.get("caption") or "").split()).lower() != want:
+            continue
+        try:
+            when = datetime.strptime(post.get("timestamp") or "", "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            return post          # no readable date: treat it as recent, a missed post is cheaper than a double one
+        if when >= oldest:
+            return post
+    return None
 
 
 class ComposioInstagram(Adapter):
@@ -40,7 +76,16 @@ class ComposioInstagram(Adapter):
         return uid
 
     def upload(self, leg):
+        # A publish call can time out after the reel is already live, so the account is read before every post, not only
+        # before a retry. A failed or unreadable read raises, and nothing is posted.
         uid = self._uid()
+        posts = _posts(composio_exec("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": uid, "limit": 25,
+                       "fields": "id,caption,permalink,timestamp,media_product_type"}, self.account))
+        if posts is None:
+            raise RuntimeError("could not read the account's recent posts; refusing to post what may already be up")
+        twin = already_posted(posts, leg["caption"])
+        if twin and twin.get("id"):
+            return {"post_id": str(twin["id"]), "post_url": twin.get("permalink", ""), "already_up": True}
         args = {"ig_user_id": uid, "media_type": "REELS", "video_url": public_url(self.ctx, leg, "file"),
                 "caption": leg["caption"], "share_to_feed": True}
         if leg.get("thumb"):

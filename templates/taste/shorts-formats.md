@@ -53,7 +53,7 @@ Measured on screenshots of LinkedIn's full-screen player, Instagram Reels and Yo
 - **Render the hook both ways and compare** (opens on the question, opens on the aha line) rather than letting the finder pick one; a reviewer, human or model, forms the opinion on the pair against your past feedback.
 - **Give the viewer the context the podcast gave you**: who the guest is and what the topic is, in a few seconds, when the line needs it. A hook title names who the guest is when the viewer would not know ("Tax adviser explains why she turns down her biggest clients" is the shape, an invented example). Clips may be reordered to build the setup.
 - **One clear purpose: what the viewer learns.** A short that is all over the place is recut, not polished. Cut for the sauce: name the one thing a viewer saves the short for and make sure it is in; a speaker stays only if they add something new; a run of examples of the same thing is cut to the first 1 or 2.
-- **Under 60 seconds unless the moment really deserves more, the arc kept whole, and snappy.** Trim inside (repeats, restarts, asides) before cutting the end. Speech at 1.1x to 1.25x.
+- **Under 60 seconds unless the moment really deserves more, the arc kept whole, and snappy.** Trim inside (repeats, restarts, asides) before cutting the end. Speech at 1.1x at least and 1.25x at most.
 
 ### The credit
 
@@ -103,6 +103,26 @@ An editor reviewed 21 shorts from one page: 14 kept, 7 cut, each cut with its fi
 - **One short, one topic.** When a short would cut from an explanation to a demo, it is 2 shorts, and in the demo short the viewer sees the cause before the result (the button being pressed, then the result appearing).
 - **A tutorial short never shows only the face in a centred box with no screen.** The same video made better shorts with the screen in them.
 - **Name 1 benchmark short per kind once a reviewer calls one "the benchmark"**, and build the next round toward it; write its name and why in `## Mine` below.
+
+### Lessons from a sixth and a seventh review round (starting defaults, 2026-11-15)
+
+- **The host is seen in every podcast short, for at least 2 seconds, doing something that matters**: asking the question, replying, really reacting. A split screen counts.
+- **The host's voice sounds like a studio, never like a room.** Listen to each speaker alone; the loudness check will not catch it.
+- **1 clear question per short.** Never 2 asks folded into 1.
+- **Every review page has a feedback box under each short** and 1 button that copies all the feedback, so notes can be dictated while watching.
+
+### A 60-second story shape worth studying (measured on 1 public reel that did very well, 2026-11-27)
+
+61 seconds, about 254 words a minute, a change of picture about every 2 seconds between only 4 framings.
+
+| Part | Seconds | Its job |
+|---|---|---|
+| Their problem | 0 to 21 | The viewer's own complaint in their words, plus the effort they already made. The cause by second 5. 3 quick examples. The fix in 1 sentence |
+| Your answer | 21 to 48 | A second hook and new music. The thing you made, why it is worth having, 3 things inside it and the rest blurred, 2 ways to use it |
+| Proof | 48 to 56 | 2 numbers with the screenshot behind them, then a line that comes back to the opening |
+| The ask | 56 to 61 | 1 action, and the video stops on the last word |
+
+What to take from it: the useful part comes before your product is named, and every number on screen has its receipt.
 
 ### The short's job
 

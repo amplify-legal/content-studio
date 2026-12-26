@@ -10,6 +10,8 @@ It runs inside [Claude Code](https://docs.claude.com/en/docs/claude-code/overvie
 >
 > Or just say: **"Read START-HERE.md and set this up with me."**
 
+> **New to making videos?** Read `reference/start-with-these.md` first: 16 lessons in everyday words for somebody who films on a phone. Nothing to install.
+
 ---
 
 ## The one idea
@@ -28,7 +30,7 @@ You pick one in the first 2 minutes of setup, from 5 questions: how much time yo
 
 | Level | What it installs | Setup time | Keys needed |
 |---|---|---|---|
-| `lite` | `creator-profile`, `content`, `director`, `post-writer`, `taste-builder`, `script-writer`, the taste templates, the constitution, the copy checker, and a checklist for posting by hand | About 10 minutes, then a first sitting of 25 to 35 minutes: 35 to 45 minutes in all | None |
+| `lite` | `creator-profile`, `content`, `director`, `post-writer`, `taste-builder`, `script-writer`, `explore`, the taste templates, the constitution, the copy checker, and a checklist for posting by hand | About 10 minutes, then a first sitting of 25 to 35 minutes: 35 to 45 minutes in all | None |
 | `standard` | Lite, plus `watch`, `long-form-editor`, `shorts-editor`, `cut-review`, `search-visibility`, `media-gen`, `design-dna`, `on-camera-board`, `content-waterfall`, the edit lab book and the render scripts | About 2 hours over a few evenings, plus downloads | None required. A transcription key is recommended (a free local fallback exists); `media-gen` needs a paid key only if you use it |
 | `full` | Standard, plus `posting` (posting by machine), the morning routine, the verify loop, the overnight render queue, and the example pipelines | Standard, plus 1 to 2 hours, plus each platform's own app approval | One official app or token per platform you post to by machine |
 
@@ -42,13 +44,13 @@ The full list per level, and how the pick works, is `skills/creator-profile/refe
 
 | Folder | What it holds | Level |
 |---|---|---|
-| `skills/` | 16 Claude Code skills, one folder each (table below) | each level adds its own |
-| `scripts/` | Shared tools: the copy checker and the first taste check (lite); the detached render, preflight, status, the video-friendly local server, a self-healing downloader and the weekly Search changes read (standard); the verify loop, the render queue and the soak run (full) | per script |
-| `reference/` | How the parts fit, the constitution, the podcast and workshop edit runbooks, render reliability, the verify loop contract, and `lessons.md`: the durable rules every expensive mistake taught us | lite |
+| `skills/` | 17 Claude Code skills, one folder each (table below) | each level adds its own |
+| `scripts/` | Shared tools: the copy checker and the first taste check (lite); the detached render, preflight, status, the video-friendly local server, a self-healing downloader, the check that reads a cut's words for double takes and clipped endings, and the weekly Search changes read (standard); the verify loop, the render queue and the soak run (full) | per script |
+| `reference/` | How the parts fit, the constitution, the podcast and workshop edit runbooks, render reliability, the verify loop contract, `lessons.md`: the durable rules every expensive mistake taught us, and `start-with-these.md`: the 16 to begin with | lite |
 | `reference/edit-lab/` | The edit lab book: how each editing technique was got to work (captions, picture, motion, sound, privacy and the pipeline), what was tried and failed, and why | standard |
 | `reference/frameworks/` | Shapes for a short, a pillar video, a carousel, a research brief, a send artifact, proof without bragging | lite |
 | `templates/taste/` | Your taste files, as empty templates with the structure and starting craft defaults. You fill them in your words; the deep dive seeds them | lite |
-| `templates/taste/kinds/` | One sheet per kind of video (tutorial, masterclass, short, podcast, live): what that kind is for, read before a recording, an edit or a review | lite |
+| `templates/taste/kinds/` | One sheet per kind of video (tutorial, masterclass, short, talking head, podcast, live): what that kind is for, read before a recording, an edit or a review | lite |
 | `templates/brand.md` | Your colours, fonts, caption style, logo and photo paths. The scripts read it | lite |
 | `posting/` | Posting by machine: the plan (one leg per platform per slot, each needing `approved_by`), the runner (dry-run by default, it posts approved legs and reads each one back from the platform), the watcher (moves missed legs and writes hand cards for platforms with no posting route), and one adapter per platform. Installs to `posting/` in your project; its own `README.md` connects the platforms and walks the dry week | full |
 | `routines/` | The morning content briefing, an optional weekday content-day routine, and an optional nightly posting refresh | full |
@@ -67,6 +69,7 @@ In your project, the deep dive writes `content/profile/` (`who.md`, `business.md
 | `script-writer` | lite | A script in your voice, from your own material |
 | `post-writer` | lite | Written posts, drafted, refined and checked |
 | `director` | lite | Runs before every recording: asks only what the brief hasn't answered (how you want to come across, the goal, the one learning, what the viewer gets) and writes the answers into the brief as the frame the edit serves |
+| `explore` | lite | Thinks an idea through before you build or record it: what you want, what exists, the shape, the size, 1 saved page. It stops after each step and waits for you |
 | `watch` | standard | Actually watches a video: frames and words together, not a transcript skim |
 | `on-camera-board` | standard | The surface you present from and draw on live while filming |
 | `long-form-editor` | standard | A long raw recording becomes content: the privacy pass, the cuts, several people on one camera, the finish |

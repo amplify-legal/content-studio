@@ -64,11 +64,12 @@ A naming trap to tell your editor first: in the shorts lane in October, "blur" m
 - **Ruling**: measured, 2026-09-08 (the full-resolution frame check in your content rules).
 - **Where it lives now**: shared (your content rules; `content/taste/must-dos.md` row 20).
 
-### A8. A workspace surface going on camera is rebuilt clean, never blurred in motion; a page clearing check
-- **Final method**: copy the real page's own file, turn every person's name into who they are ("a podcast host"), remove client names, replace every figure with one of the same shape, record that copy. A `clear_page.py page.html [--figures figures.txt] [--allow "<host>,<co-host>"]` must pass: it reads the rendered text with every tag stripped and every HTML comment, and refuses (exit 1) on paths, emails, phone numbers, meeting or message ids, any full name from your contacts, a client from your deal list, or a figure from the figures file. Then the full-resolution look at the PNG, then a separate adversarial reader that did not build the page.
-- **Tried and dropped**: blurring the real page in motion, rejected on 2026-10-03 on the measured failures of A2, A5 and A6 plus the radius caps (A4).
+### A8. Your own screen on camera: blur it and recheck it, or rebuild it clean
+- **The rule now (2026-11-16, it replaced "never blurred in motion")**: a real screen may go on camera blurred, and the safety is in the rechecking. Every blurred cut is read at 1 second or finer, mask edges and scrolls at 250 ms, by a reader who placed none of the masks, and then a person looks at it before it ships. A17 to A21 below are how the blur is made. Rebuilding a clean copy is still the safest route when the page can be rebuilt.
+- **How to rebuild a clean copy**: copy the real page's own file, turn every person's name into who they are ("a podcast host"), remove client names, replace every figure with one of the same shape, record that copy. A `clear_page.py page.html [--figures figures.txt] [--allow "<host>,<co-host>"]` must pass: it reads the rendered text with every tag stripped and every HTML comment, and refuses (exit 1) on paths, emails, phone numbers, meeting or message ids, any full name from your contacts, a client from your deal list, or a figure from the figures file. Then the full-resolution look at the PNG, then a separate adversarial reader that did not build the page.
+- **Why the older rule was stricter**: blurring in motion had failed on A2, A5 and A6 plus the radius caps (A4), and nothing rechecked it. The recheck is what changed.
 - **How it got there**: 2 pre-record checks come from an 18 Sep incident on a case-studies page: a heading grep found 1 case study where 3 were on the page, and a build comment carried 3 workspace paths and a contact's name. The tool was built 2026-10-07 for the co-host's long form. The co-host's shorts builder swaps a real page behind her bubble for the cleaned copy with `--page <png>` (2026-10-07).
-- **Ruling**: the co-host, 2026-10-03 (the rebuilt-clean rule in your content rules). A starting default: rebuild and record a clean copy; never blur a real page in motion.
+- **Ruling**: the co-host, 2026-10-03 (the rebuilt-clean rule in your content rules). Replaced on 2026-11-16 by the creator: blur, recheck, and a person looks.
 - **Where it lives now**: shared (your content rules, a routing line in your `CLAUDE.md`, the script under version control).
 
 ### A9. Stills from calls and podcasts: a face and label blur script
@@ -344,3 +345,98 @@ A whole episode (the full cut, a shorter standalone cut, trailers and intros) wa
 
 ### C6. A paid listening pass that fails is named, never stood in for
 - **Final method**: when an AI listening pass is refused (here a prepaid-credit error, HTTP 402 `RESOURCE_EXHAUSTED`, on every trailer moment), say so on the page. A loudness (RMS) flag is a stand-in, not a listen.
+
+## From the November and December builds (added 2026-12-25)
+
+### A17. Blur the name, not the window
+- **Final method:** 1 mask per box that holds a name, an address, an email or a message to a named person. The question the creator typed, the interface, and numbers with no name beside them stay readable.
+- **Tried and dropped:** blurring whole windows. The viewer cannot tell what is behind the blur and stops following. Also dropped: a mask over a whole paragraph where only 1 name was private (10 paragraph masks became 42 name-sized ones and the screen was readable again).
+- **Fast scrolls are the exception.** While a page moves too fast to follow, blur the whole scrolling column, and go back to the names when it stops. Or hold the picture still on a properly blurred frame while the voice goes on. Or cut the scroll.
+
+### A18. Leaks hide around a scroll or an app switch, for a few frames
+- **Final method:** start a mask before the content arrives and end it after it leaves. Recheck every mask edge and every scroll at 250 ms, then prove each fix at 100 ms or finer.
+- **How we got there:** 5 workers placed masks and each rechecked its own work at 1 s. A reader who had placed none of them found 11 leaks, 10 of them under 0.7 s. **The person who placed the blur does not clear it.** The order that worked: the builder, a separate reader, then a person.
+- **After any new export, recheck the leaks you fixed on the new file.** Fixed in the project is not fixed in the render.
+
+### A19. Reading names by machine: read every frame while anything moves
+- **Final method:** a text reader (macOS Vision, about 0.08 s a frame, no key) returns every word with its box. 6 frames a second is enough only while the screen is still. Wherever a box differs between 2 samples, read every frame between them, or the blur lags behind the scrolling text.
+- **2 checks on the finished file:** the same name test on every frame (471 names on the first pass, 209, 3, then 0), and a list of **every capitalised word still readable**. Only the second one finds a name your list never had: it found 10.
+- **Use PNG for the check frames.** One faint name was read 144 times on PNG frames and 19 on JPEG.
+- **Pick frames by number, not by time.** Seeking by time lost 1 frame in 4.
+
+### A20. A laptop or a phone filmed by a camera
+- **On a filmed laptop, blur the whole private row or name area**, not a box that follows each word: when a finger crosses the word or the camera moves, the word-sized box slips for a few frames and letters show.
+- **Only the names.** The rest of what the creator is showing stays readable, or there is no reason to film the screen.
+- **A band that sits slightly low leaks the tops of the letters.** Grow it above the line.
+- **A phone held up to the camera** is blurred on the camera picture before any zoom or graphic is built on it, so every later version carries the blur. Check the second where it enters the frame by frame: a check every 0.25 s caught what a sheet of every fifth frame missed.
+- **Match by what the words are** (a domain, an id, a name on the list), never by a loose pattern: a pattern for numbers put flickering boxes on harmless code.
+
+### A21. ffmpeg limits met while blurring
+- `boxblur` fails on a thin strip: the radius has to fit inside half the colour plane. `gblur=sigma=22` on the cropped strip, laid back with `overlay`, works.
+- A `select` expression with more than a few dozen terms exits 244. Join ranges that are close together and send about 30 at a time.
+- `select` keeps the source's order. A piece moved to the front took only its sound with it and the whole picture went out of sync. Split the edit into runs that go forward in time, render each, then join.
+- On somebody else's stream, the private parts are the chat, the leaderboard, the browser bar and the corner where new-subscriber alerts pop up with a username. That last one shows on only some frames, so read every half second.
+
+### A22. Names said out loud
+- A blur pass clears the picture, not the sound. Read the transcript of the final cut for names too. It is the easiest check to forget, because every other privacy check looks at frames.
+
+### C7. The rough cut of a long recording: who is each line said to?
+- **Final method:** before a line is kept, answer who it is spoken to: the viewer, the person in the room, or the creator thinking out loud. Only lines to the viewer stay. A line that sounds like content but sits next to a direction ("and then you can highlight that") is not one.
+- **A kept take is a real take:** eyes on the lens, and energy. Check the camera picture at large size, a frame every 0.3 to 0.9 s across the take. 3 small stills got it wrong twice: a small picture shows a face toward the camera, not where the eyes are.
+- **1 cut per join**, from the end of the last kept line straight to where the right version starts. Never 2 cuts with a leftover between them. After cutting, list every kept piece with its length and remove any that holds no line; 8 slivers of 0.04 to 0.24 s were hiding in a 53-second cut.
+- **The best complete take is usually the last one.** Where a part was recorded again later, the later recording wins.
+- **Keep the human part.** When something goes wrong on camera and gets fixed, that stretch often stays: it is why people trust the video.
+
+### C8. No dead space: cut on the sound, not on the transcript
+- **Final method:** every join from 0.05 s after the sound stops to 0.05 s before it starts again, measured on the waveform. Pauses inside a take down to about 0.25 to 0.35 s. Typing, clicking and waiting on screen with nobody talking go too, or run sped up.
+- **Tried and dropped:** transcript times plus 0.15 s on each side. It left 0.35 to 0.45 s of the creator looking at the camera in silence at every cut, which is exactly what the editor saw.
+- **A transcript hides fillers.** Some tools write "um" as a word with empty text and call a laugh a word. Also cut every stretch between 2 words that is over 0.40 s, and transcribe the cut again: it caught 8 leftovers in one 7-minute clip.
+- **Where the room is not quiet,** a -38 dB silence detector misses pauses of up to 1.4 s. Use the gaps between words as the second net.
+
+### C9. The opening of a short, checked before the render
+- About 0.25 s of real footage before the first word (0.02 to 0.04 s made the first seconds hard to understand), the hook at the creator's own speed with the speed-up starting after it, and the first 5 s at or under 265 words a minute (277 was too fast; 240 to 264 was fine on 4 that worked).
+- A reel never ends on a word the recording cut off: end on the sentence before.
+- 2 reels were posted with both faults and taken down the next day, because nobody had listened. The check is `scripts/cut_words_check.py`; the listen is a person's.
+
+### C10. Double takes
+- Read the kept words before any render and refuse the build when 4 or more words come back within the next 60, when a word or a pair is said twice in a row, or when a word ends in a dash. `scripts/cut_words_check.py` does this. A late version of one 10-minute video still carried 3 of them.
+
+### C11. Several raw clips can be 1 video
+- Read the first line of every clip before deciding. A clip that opens in the middle of a thought belongs to the clip before it.
+- After the rough cut, propose the running order from what is said and what is on screen, then ask. When a part moves, read the last line before and the first line after every new join: "as you just saw" now points at nothing.
+
+### C12. A render that waits on another render needs a time limit
+- A job that waited for a first render's exit file never saw that the launcher had refused to start it, and waited 4 hours for a 1-minute render. Run anything under 5 minutes in the foreground. A wait always has a limit and prints the launcher's whole answer.
+
+### C13. A review page that plays with no sound
+- 5 shorts played silent on a review page while the files were fine. Open the file in a normal player first. Then close the browser pane and open the page again. The cause was not found.
+
+### C14. An upload that turns into "Deleted video"
+- 2 uploads of the same short vanished minutes after a clean upload. What worked: upload it private with no publish time, wait until the platform says processing succeeded, then make it public or set the time. Read the channel before any retry, because your plan can say "uploaded" about a video that no longer exists.
+
+### C15. A timed-out publish may have worked
+- A publish call timed out after the reel had gone out. The post went back in the queue and was published a second time 2 days later. **Read the account for the same caption before every post, not only before a retry.** Match the whole caption: 2 posts made on purpose can share their first line.
+
+### C16. Files you host for a platform to fetch have to be cleaned up
+- Some platforms fetch your video from a public link. Those copies filled a free 1 GB storage plan in 2 months and the provider shut the whole project off. Delete a copy once its post is live, put a size limit in front of the upload, and refuse to delete anything when the plan you check against did not load.
+
+### C17. A cut that lands inside a word
+- **What failed:** 3 trailer openings went out with their last word clipped ("someone to..."). The clip ended a few hundredths of a second early, and the frame sheets, the sync check and the captions all passed it, because none of them compares a cut with a word.
+- **Final method:** before the render, take every piece's start and end and refuse any that falls inside a word, whoever is speaking: `w.start < a < w.end - 0.02` or `w.start + 0.02 < b < w.end`. The 0.02 s lets a word begin exactly on the cut. `python3 scripts/cut_words_check.py <raw-words.json> --pieces <pieces.json>` does it and names the word.
+- **Then the rendered file:** transcribe it again and compare what is heard at every start, end and join. The first check reads the plan, the second reads the result. Every short, opening, trailer and episode gets both.
+
+### C18. A line said twice at the end of a recording can be 2 people
+- The first may be the director feeding the line and the second the presenter repeating it. Loudness does not tell them apart. Look at the camera picture and keep the take where the presenter's mouth moves.
+
+### C19. Proving picture and sound still match, piece by piece
+- **Why:** a transcript and a contact sheet both pass on a video whose picture has slipped. It happens most when a piece is moved to the front (A21).
+- **Picture:** for each piece, compare a frame from its middle with the raw frame at the same source time, using ffmpeg's `ssim` filter on a crop of the camera. Pass above 0.75, and above 2 controls: the same comparison 0.5 s off, and the best of plus or minus 1 to 2 frames (allow 0.004). The controls matter more than the score, because a talking head looks like itself at many moments.
+- **Sound:** take 0.5 s of the cut and the raw at the same source time, 4 kHz mono, and correlate over plus or minus 120 ms. Pass above 0.7 and within 45 ms.
+- **Traps:** ffmpeg gives no `ssim` score at some seek points, so step 1 frame on and retry, up to 6 times. An odd crop width fails with "Could not open encoder"; use even sizes.
+- **To measure a constant delay on one track:** compare how much the lower face moves from frame to frame (a small grey crop, 96x64 is enough) with how the loudness changes per frame, over plus or minus 8 frames, in 4 stretches of 150 s where that person talks most. A positive shift means the sound comes after the mouth.
+
+### C20. Questions about a cut come with the cut
+- Asking "keep this moment?" goes with a video to watch and the second in it. With no cut yet, the honest report is that there isn't one, why, and when it lands.
+- **Before saying a video isn't posted, read the channel.** A calendar, a task list and a build folder all keep saying "to do" after it is live. Match by date and by who is in it, then fix the stale line.
+- **Finished files go to 1 hand-over folder**, named plainly with the date. Previews stay in the build folder.
+- **Before asking anybody to sign in to a recording tool, look in your shared drive.** A full set of tracks was already there once, and the ask cost a day.

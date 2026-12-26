@@ -19,10 +19,14 @@ The practitioner walking a professional through the whole thing, with the hours 
 - A lesson from a real cut: a short-video hook is not a masterclass opening. The opening that held retention set up the screen, the pain, the outcome they want, who it is for in one sentence, the authority, what is coming, and the guarantee, then said once that their time is valuable and the video is compressed for it.
 - A lesson from a real cut: a line that filters ("if you already have the perfect workflow for this, this one isn't for you") builds trust with the people who stay.
 - A default: the first minute is the most important minute of the video. Review it more than any other.
+- A lesson from a real cut: **move to the most relatable part early.** The section that showed the creator's own day went right after the opening, ahead of the theory it was planned behind.
+- A lesson from a real cut: give something useful before a long or confusing stretch (an install, a setup), so people have a reason to sit through it.
 
 ## 4. Pacing and length
 
 - **45 to 90 minutes, a hard band.**
+- A lesson from a real cut: **too long is the usual fault.** One planned masterclass came down to 42 minutes by dropping every repeated idea and running at about 1.1x.
+- A lesson from a real cut: **the screen never sits still.** Highlight what is being named, zoom in and out, change the layout. A still picture under 45 minutes of talking does not hold anyone.
 - **Sections first, then assemble.** Shoot the sections as standalone videos first, then one block for the cold open, the bridges and the outro, then assemble. Why: a multi-day recording block for one long video is what creates the stress. The cost, named: an assembled piece can read as stitched, so the connective tissue is written and every join gets its transition (`editing-rules.md`).
 - An option that came up in practice: rehearse the hard sections first as shorts or 5 to 7 minute videos, so the arguments are tried and tested before the masterclass is recorded.
 - **Chapters from 0:00, a section progress bar** (row 23).
@@ -52,6 +56,9 @@ The practitioner walking a professional through the whole thing, with the hours 
 - A lesson from a real cut: when the screen has empty space beside a narrow window, make the creator bigger. Many people watch long form on a phone.
 - A lesson from a real cut: when a resource is on screen, a short label at the top ("Free resource, no email required") and a pointer to the link below, each arriving about half a second apart, then gone before the resource leaves.
 - A default: one accent colour per tool or brand, the same exact value every time it appears.
+- A lesson from a real cut: **the first letter of every word on screen is a capital**, on every card, label and list of that video (or pick sentence case; pick one).
+- A lesson from a real cut: chapter cards, labels that return, highlights and the running overview are in `content/reference/edit-lab/motion.md` section L.
+- **An old long video can be launched again** with a new title and thumbnail and its own shorts, when the content still holds.
 - **How a video is judged:** on click-through rate, retention and engaged views, read after about 10 days, never on day-1 views.
 
 ## 8. Rules

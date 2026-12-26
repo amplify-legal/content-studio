@@ -82,6 +82,30 @@ A cover read "we had 40 conversations with founders", but the 40 calls included 
 
 A run sent to fix one video's description would also have uploaded a caption track, because the video's pack carried a captions file path. It was caught in the dry run. Why: an ask for one change is not an ask for everything the tool can do in the same call. The dry run prints every write by kind (description, tags, captions, playlist), and a kind the run was not asked to make is held and asked (2026-11-04).
 
+### 7l. Read the account for the same words before every post, not only before a retry
+
+A publish call timed out after the reel had already gone out. The post went back in the queue and the same reel went live a second time 2 days later (2026-12). **Before posting, read your recent posts and compare the whole caption**; if it is there, take that post's link and stop. Match the whole text, because 2 posts made on purpose can share a first line.
+
+### 7m. A tutorial or masterclass is teased first, and every channel is ready before you publish
+
+A look back at 9 launches in a row found none had been teased, and one had its teaser shorts go out the day after the video (2026-11-21). The shape that replaced it: at least 3 teases on different days in the week before, every launch-day post and the list of people to tell written before you press publish, and the follow-on pieces dated for the 4 weeks after. Name the day, never the hour.
+
+### 7n. A caption is built from what the creator says on the tape
+
+It says what is at stake, opens a question the clip answers, and carries the one insight worth having; on a podcast it adds 1 thing that makes people curious about the guest. **A quote plus who said it is not a caption** (2026-12-23). Build it from sentences the creator says themselves in that recording: leave out a stumble or a repeat, add nothing, and keep the phrases that sound like them (2026-12-24). It never points at its own picture ("see the image above").
+
+### 7o. A go on the video is not a go on its words
+
+The caption that goes with it is shown in full before it posts, unless the creator already read that exact text. Their go covered what they looked at (2026-10-06).
+
+### 7p. A live is ready when the platform shows your stream, never when your software says so
+
+Check on the platform itself that your stream is tied to your event before telling anyone it is ready, and read the event page within 60 seconds of going live. Never change the route on the day; a new setup gets a private run first (2026-11-11). Detail: `content/taste/live-training.md`.
+
+### 7q. Public copies of your videos are deleted once their post is live
+
+Some platforms fetch your video from a public link. Those copies filled a free storage plan in 2 months and the provider shut the whole project off (2026-12). Set a size cap before the upload and clean up after each post is confirmed.
+
 ---
 
 ## Privacy and frames
@@ -90,11 +114,13 @@ A run sent to fix one video's description would also have uploaded a caption tra
 
 Check for **attendee faces and name labels, client names, and private UI behind the work** (sidebars, conversation titles, file paths, tab strips, address bars, notification badges). A frame cleared as "clean, no names anywhere" carried an uncleared attendee's face and name in a webcam tile, and a second carried an undimmed sidebar of private conversation titles. **Where the recording is a screen share with a webcam column, cropping the column off is usually the whole fix.** Clients are described by shape in videos, never named.
 
-### 9. A workspace surface going on camera is rebuilt clean, never the real page blurred in motion
+### 9. Your own screen going on camera is blurred and rechecked, or rebuilt clean
 
-Copy the real page's own file so the layout is identical rather than imitated, replace every person's name with who they are ("a podcast host"), remove every client name, replace every figure with one of the same shape, and **record that copy**. It scrolls and moves like the live thing, and there is nothing private in the file to leak.
+**Updated 2026-11-16.** The older rule said a real page is never blurred in motion, because blurs had leaked. What had failed was that nothing rechecked them. The rule now: **a real screen may be blurred, and it ships only after a recheck and a person's look.** Blur the names, never the whole window; put a mask on before the content arrives; read every blurred stretch at 1 second or finer and every scroll and mask edge at 250 ms; have it read by somebody who placed none of the masks. The method is in `content/reference/edit-lab/privacy-and-pipeline.md` A17 to A21.
 
-The alternative was rejected on measured failures, all in `content/reference/workshop-edit.md` section 7: a layout hand-off timed to the half second let 10 frames of unblurred faces through; a 1.8 second exposure survived an OCR sweep sampling every 5 seconds; over-blur smeared about 90 of 800 seconds of teaching; and `boxblur` radius caps fail silently. A still has none of these, because one frame is checked once.
+**Rebuilding a clean copy is still the safest route** when the page can be rebuilt. Copy the real page's own file so the layout is identical rather than imitated, replace every person's name with who they are ("a podcast host"), remove every client name, replace every figure with one of the same shape, and **record that copy**. It scrolls and moves like the live thing, and there is nothing private in the file to leak.
+
+What an unchecked blur has cost, all in `content/reference/workshop-edit.md` section 7: a layout hand-off timed to the half second let 10 frames of unblurred faces through; a 1.8 second exposure survived an OCR sweep sampling every 5 seconds; over-blur smeared about 90 of 800 seconds of teaching; and `boxblur` radius caps fail silently. A still has none of these, because one frame is checked once.
 
 **2 checks before the copy is recorded:**
 
@@ -154,6 +180,22 @@ The first carousel was a video frame as the background, a dark box and 50 to 80 
 ### 11k. On a podcast, the conversation comes first
 
 The prep for a podcast goes into making the conversation valuable for the guest: good questions built on what you know about them and the last time you spoke. What the audience gets is a bonus when something good can be given or pointed out. Why: a great conversation is valuable to the audience on its own, and a host steering for audience takeaways interrupts it. The director's audience questions are never a gate on a podcast recording (2026-11-04).
+
+### 11l. Read the words of the cut before you render, and again after
+
+Double takes, a repeated word at a join, a half word, a first line too fast to follow, a last word cut off: all of these are in the words with their times, so a script can find them (`scripts/cut_words_check.py`, installed at standard; it needs a word-timed transcript). 2 reels went out with a clipped ending and an opening nobody could follow, and came down the next day, because every check had looked at frames and nobody had listened. **After the script, a person listens to the first 5 seconds and the last 3.**
+
+### 11m. An approved piece leaves the review page
+
+Each item has its own Approve button and its own feedback box, and 1 button copies all the feedback. What is approved is locked, never re-rendered and never shown again. The editor had to ask for this after seeing the same approved clips 3 rounds running (2026-12). Keep the approved ones in a list the page builder reads. The copied feedback names each clip by number, title and id. **A clip nobody commented on is not approved.**
+
+### 11n. A variation changes only the thing that was named
+
+When the creator says "this one, with a bigger logo", everything else stays the same, proven by comparing the 2 pictures. Redrawing the whole thing loses what they had already picked.
+
+### 11o. Before editing a talking video, answer who each line is said to
+
+Only lines spoken to the viewer stay. Directions to the editor, notes to yourself and lines to somebody in the room go, even when they sound like content. If it isn't clear, ask. Detail: `content/reference/edit-lab/privacy-and-pipeline.md` C7.
 
 ### 12. The end-of-run review is a separate reviewer
 

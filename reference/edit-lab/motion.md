@@ -291,7 +291,7 @@ The 4 entries after the first were added on 29 Oct from the whole build log of t
 
 ### Podcast transitions between shot types
 - **Status**: open since 3 Sep. The host: next time, work on transitions; they need to be cleaner and a good experience for the viewer, not as jarring (`podcast-edit.md`); scoped 8 Sep as a joint working session with the editor, 3 to 4 treatments per cut pair on real footage, "No transition vocabulary is written into a rule before he has watched one" (`podcast-edit.md`; `podcast-edit-runbook.md`). Shorts got "a real visual transition on every scene change" on 27 Oct (`shorts-formats.md`; `shorts-profiles.md`). Guest Z options Y2 (a page slides in over 0.6 s while 3 cards shrink to the margin, no sound) and Y3 (a 0.4 s accent wipe and a short whoosh on "show") were rendered and never answered.
-- **Where it lives now**: in a taste or reference file as an open item. No transition vocabulary exists yet anywhere.
+- **Where it lives now**: in a taste or reference file as an open item. No transition vocabulary exists yet anywhere. (2026-11-13: the creator settled that a layout change gets a designed transition; the look is still open. Section L.)
 
 ### LinkedIn Live layout animation
 - **Final method**: LinkedIn's Live layout animates for about 1.3 s at every switch and carries browser bars in motion: freeze each switch on the last clean frame (`workshop-edit.md`); a piece ending inside the stream graphics fade freezes its picture (`workshop-edit.md`).
@@ -341,6 +341,97 @@ The 4 entries after the first were added on 29 Oct from the whole build log of t
 ### No `-r` before a stills concat; ImageDraw on RGBA writes alpha
 - **Final method:** never put `-r` before a concat of stills (it overrides the per-image durations and the motion collapses to a flash); draw onto an RGBA layer and `alpha_composite` it, because `ImageDraw` on an RGBA image writes the alpha instead of blending, so a step drawn at alpha 0 still shows once flattened.
 - **Receipts:** the co-host's channel notes (the list-reveal notes).
+
+## L. Text and graphics over a talking face (added 2026-12-25)
+
+From 2 long videos and a set of short ones edited in November and December 2026. The first was a 42-minute masterclass, the second a 10-minute comparison where the creator mostly talks to the camera.
+
+### Overlays with Pillow and one ffmpeg pass, when ffmpeg has no `drawtext`
+- **Final method:** draw every overlay frame with Pillow as an RGBA PNG (your own font files), lay the sequence over the finished mp4 with `overlay` and `-itsoffset <start>`, 1 pass, picture re-encoded once (x264 crf 17), sound copied. A 42-minute video rendered in 3 minutes this way.
+- **Easing:** smootherstep, `6x^5 - 15x^4 + 10x^3`, on every entrance and exit. A fade plus a rise of 24 to 46 px reads better than a fade alone.
+- **A full-screen animation that dissolves in and out:** draw opaque JPG frames (about 150 KB each against 2 to 3 MB for PNG) and let ffmpeg fade the stream's alpha: `format=rgba,fade=t=in:st=A:d=0.5:alpha=1,fade=t=out:st=B:d=0.5:alpha=1`. With `-itsoffset`, `st` is in the main video's time.
+- **Small windows that play footage:** cut each snippet to a JPG sequence at the window's own size first (`fps=30,scale=736:414`), then paste the frame for the current time. Nothing has to read video inside the frame loop.
+- **A label baked into the export in the wrong font:** cover it with a patch in the ground's own colour (sampled from a frame) and redraw it. Under a tint the patch shows as a box, so the order is patch, tint, words.
+- **Prove it:** look at stills at each animation's spot in the full file, and compare speech onsets with the source at the start, the middle and the end. Stills do not show motion; a person still watches it.
+
+### A zoom toward a graphic is one transform on one curve
+- **Final method:** one progress value `p(t)` (smootherstep or a sine in-out, over about 1.4 s), `scale = 1 + (end - 1) * p`, and the crop scales about one fixed anchor, so `offset = anchor * (1 - 1/scale)` on both axes from the same `p`. Render by a sub-pixel warp from a 2x upscaled source, never an integer crop. To end with the face on one side, solve the anchor from the end framing you want; never add a pan.
+- **Tried and dropped:** a fast push of 0.6 to 0.75 s followed by a creep, with the sideways shift on its own curve. The editor's note was that it zooms in and then moves to the left, and reads as choppy.
+- **How we got there:** a public creator's zoom, tracked frame to frame: 1.000x to 1.138x in 1.4 s, a symmetric bell of speed, everything scaling about one point, then dead still. No creep after it lands.
+
+### A slow push on any long stretch of talking
+- **Final method:** when the creator is full screen for 10 to 20 seconds, zoom in very slowly for the whole stretch, so there is always a little movement. Keep a sudden jump for the strongest line at the end of it. If there is a lot of empty wall around the head, start the stretch closer.
+- **Use the empty side.** Every now and then the zoom lands with the face on one side and a graphic, a logo or a word beside it. The face stays in frame the whole time.
+
+### Words on screen over a face
+- **Final method (the look the editor approved after 11 rounds):** 1 short line, bold white, about 80 px on a 1080p frame, low on the chest and well under the chin, with the bottom of the whole frame darkened behind it and fading to nothing toward the middle. For a line that needs a label, a bar with 1 line at 60 px and an icon at its left.
+- **In and out:** each word starts about 30 px low and rises while it fades in over 0.28 s, the next one 0.08 s later. Out is the reverse, last word first, about 0.35 s for the whole line; then the shadow lifts over 0.3 s.
+- **Tried and dropped:** a wide soft shadow only behind the letters; 44 px text (too small to read); 2 sentences on a bar (summarise them first); a dark box plus a coloured box around a popup (it looks unprofessional, the logo or the picture alone is enough).
+- **The face is never covered.** A check of every frame against the face box found an approved bar sitting on the face for 219 frames, because it was approved from stills. Run the check before anybody approves, and leave at least 25 to 40 px of clear space when the creator leans in.
+
+### Show the real thing, not a diagram of it
+- **Final method:** for a claim about a product, a post or an article, the real screenshot goes in a box on one side with the phrase highlighted, the creator's camera in a box on the other side. For a product's interface, find a real screenshot or real moving footage.
+- **Tried and dropped:** a redrawn quote card, a drawing of a computer standing in for the product, 2 abstract metaphor diagrams. The review notes were "hard to understand" and "generic, with no message".
+- **A thing that does not work** is shown failing: the logo tries to connect to the other tools and gets a red cross.
+
+### A comparison video: the running score
+- The full list of categories shows in the intro with every name **blurred**, so the viewer can see that something is written there and cannot read it. Each name clears when its category starts.
+- The winner of a category is shown with the 2 logos side by side, the winner's in green. On a tie both go green. No names in boxes.
+- The list is always the same full graphic with the creator's camera beside it, never a second, lighter version of it.
+- The close is a decision tree ("if you are this, use this"), which the viewer can act on.
+
+### How often something has to happen
+- **A video that is mostly one person talking needs something visual every few seconds:** a picture, a word, a screen, a change of layout. A first version with 40 to 60 seconds of nothing was sent back whole.
+- **The rhythm holds to the end.** 40 still seconds in the last minute is the same fault as at the start.
+- **A machine check worth having:** flag every stretch over 20 seconds with no change on screen. On the 42-minute video a 45-second still stretch at minute 4 reached the published file because nothing looked for it.
+
+### Chapter cards and the overview
+- **The card carries the number and the headline the viewer sees on screen at that moment** (your board, your slide), never chapters worked out from the transcript. A first set built from what was said misled the viewer, because the board had its own numbers.
+- **The title is the big thing on the card.** A "new chapter" label takes the space the title needs.
+- **One capital style across every card, label and preview.**
+- **The overview at the start** (the creator walks through what is coming): a line runs down the screen, a small window of that chapter's own footage dissolves in on one side, 3 to 5 big words on the other, sides alternating. The next chapter is not on screen until 0.9 s before it is named. Nothing stands still; everything drifts slowly upward.
+- **Point where the finger points.** When the creator points at empty space beside them, the words appear there. A list said straight to the camera comes in as short lines on one side over a soft shadow.
+
+### Copying a reference
+- **Final method:** crop the reference to the part you are copying, read it at 10 frames a second, write down sizes as fractions of the frame and the order things enter in, then build.
+- **Tried and dropped:** eyeballing 26 frames at 3 a second. The text came out a third too small and the next chapter was already on screen.
+- **A card that settles on a long spring stays blurry.** The house card spring takes 1.88 s to settle, so a blur tied to it leaves the card soft for a second. Move on the spring; fade and unblur on their own 0.2 s tween.
+
+### Lock what is approved
+- Every animation goes on a review page with its own Approve button and its own feedback box. **An approved one leaves the page and is never shown or re-rendered again.** The editor had to ask for this after seeing the same approved clips 3 rounds running.
+
+### A progress bar that moves, in ffmpeg
+- **What failed:** `drawbox` works out its width once, when it starts (ffmpeg 9.0.1). A bar whose width was written as an expression of `t` stayed at the same pixel for the whole 20-second test.
+- **Final method:** `overlay` does read its `x` on every frame. So draw the whole strip in the filled colour, slide a cover in the unfilled colour across it with `x` at the fill point, then draw the gaps between chapters on top. Only the cover moves.
+- **Never a fill on its own colour.** A yellow fill on a yellow track showed no progress. The unplayed part is a dark track at about 55% over the picture.
+- **Copying a bar that has no code:** pull frames from the finished video, count its pixel rows (9 px tall on that one), sample its colour at 3 points, and find where it resets with a scan at 1 frame a second. Then scan your own finished file and check the bar covers no caption, name or picture.
+- **Chapter times are worked out inside the render.** A list written after the picture was encoded gave the bar the previous version's times.
+- **A new graphic ships switched off:** behind a setting that is off by default, with a test that the "off" render command is identical to the old one, and the undo written down. If a loop re-runs your render script by itself, set the setting for the whole session or the loop will not see it.
+
+### A layout change on a podcast gets a designed transition
+- The want is settled: a change of layout gets a real visual transition. The look is not: build 3 or 4 treatments on real footage and let the creator react to clips, never to a description. Keep changes rare enough that the screen does not flicker.
+
+## M. 2 fast vertical styles, measured (added 2026-12-25)
+
+Read frame by frame off public shorts the creator and the editor picked. Borrow the moves, not the skin.
+
+### The split short: screen above, face below
+- 3 layouts that hard-cut: an animation on the top half with the face on the bottom half and the caption on the seam; a full-screen animation with the caption at 65% of the height; a full-screen tight face. 28 cuts in 33 seconds, a different ground colour per scene, real-looking interface cards (a toggle, a prompt box, a cursor click with a ring), 1 to 3 word captions in a rounded box.
+- The moving speaker needs face tracking: OpenCV every third frame, smoothed inside each cut piece. A fixed crop left the face off centre from one piece to the next.
+- A 1080p webcam goes soft past about 2.2x, so a tight face from one is a limit you see. Film the camera in 4K if you want this style.
+
+### The voice-over explainer with almost no words
+- **One move per spoken idea, landing 0 to 0.7 s after its word, never before.** A new element every 1 to 1.5 s, nothing still for more than about 2.5 s, about 7 s per idea.
+- **2 kinds of lettering:** a clean bold sans for facts, handwriting for the narrator's own comment. After 10 seconds the viewer knows handwriting means "this is the point".
+- **Marks draw fast:** a circle 0.3 s, an arrow 0.2 s, a box outline 0.5 s, a growing bar 0.8 s. Arrows are rare, each points at one thing and each carries a label.
+- **Colour means something:** one colour for the thing being praised, one for the limit, grey hatching for everybody else, yellow for "look here".
+- **1 summary of 2 to 5 words per idea** instead of running captions.
+- **The old picture shrinks into a header and stays** when the next idea builds on it; an unrelated idea dims everything and clears.
+- **The proof is the real screenshot with the phrase highlighted while it is said.** The last frame is the first one again, so it loops.
+- Work order: write the words first, then a table with each sentence, its 1 move and its summary, then time every move to the word. If 2 things move at once, one of them is in the wrong place. Untried here as a finished short.
+
+
+---
 
 ## What was scattered before this book (29 Oct 2026), and what still waits on a ruling
 

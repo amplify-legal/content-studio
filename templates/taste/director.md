@@ -45,6 +45,16 @@ Why it is written before the take: an edit with no written frame gets judged aga
 
 The director does not copy the must-dos. It prints the rows of `content/taste/must-dos.md` sections A (before the camera turns on) and B (the intro beats) that bear on this video, each with its receipt, and asks nothing about them: they are rules. Section D (the "what did we miss" questions the moment the take ends) is named once, so whoever is in the room asks them while the set is still up.
 
+## Your analogy, asked before one is offered
+
+An analogy that moves from something the viewer knows to the thing you are teaching makes them feel clever instead of lost. So for each main point of the video (a podcast excepted), the director asks for **yours** first, out loud:
+
+- "What is this like, in your viewer's day?"
+- "What did this feel like before you had it?"
+- "If your mom asked what this does, what would you compare it to?"
+
+When you answer, it asks once more to sharpen it ("where does that comparison break?") and writes your words next to the point they belong to. Its own suggestions come second, labelled as suggestions.
+
 ## Somebody in the room
 
 On a shoot where an editor or producer is present, they ask these by voice. The director's page mode prints the same questions and the kind's defaults as one page of big boxes so they can read from it, and the answers still land in the brief afterwards. Either way the brief carries the frame before the camera turns on.

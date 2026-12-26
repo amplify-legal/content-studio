@@ -19,6 +19,8 @@ The person who built it, showing the inside and handing over the exact steps. A 
 - **The demo runs once off camera first** so the hook can open on a finished output (row 2). Open on camera, never on a text plate (`editing-rules.md`).
 - **Straight in instead of the 4 beats** is a per-video choice the director records (`content/taste/director.md`, the intro-or-straight-in question).
 - A lesson from a real cut: an opening with 3 segues before the content ("here's what I'm doing", "here's how I'll rank them", "stay to the end for the resource") reads as a video that never starts. One segue, then start.
+- A lesson from a real cut: **the title asks and the first line answers.** "What is X?" on the title, then "So what is X? It's very simple" as the first words, and the thumbnail carries the 2-word answer. An intense opening claim in its place felt too strong for a first line.
+- A lesson from a real cut: when the best line of the recording is a real question the audience has, open on that question.
 - A lesson from a real cut: when the result is the exciting part (the agent answering, 2 outputs side by side), show the result first and the build after. It calls the viewer in more than watching the setup.
 - A lesson from a real cut: after the line that hands over into the body ("let's get into it"), the frame goes full screen on the creator's face, and each section opens with one card that comes down at the top naming it ("Step 1"), on a seamless transition, never a hard jump. One card per section, not a row of chapter plates.
 
@@ -31,6 +33,8 @@ The person who built it, showing the inside and handing over the exact steps. A 
 - A lesson from a real cut: set up the stakes. A tutorial where nothing happens to the viewer if they do not follow along reads as boring, however good the steps are.
 - A lesson from a real cut: about 3 minutes with nothing new on screen is where the next group of viewers leaves. Keep the section title on screen, add a progress bar, change the layout.
 - A lesson from a real cut: 40 seconds of talk with nothing changing on screen is already too long. The fix the creator named: the section title stays up and moves to the top or top left while they talk, beside the section progress bar.
+- A lesson from a real cut: on a video that is mostly talking, something visual every few seconds, to the very end (`content/reference/edit-lab/motion.md` section L).
+- A lesson from a real cut: say once, in about 10 seconds near the middle, who you are and what you do. A channel that never talks about itself misses the easiest introduction it will get.
 - A lesson from a real cut: a real demo is allowed to be slow, because the real thing is the proof; a viewer already 5 minutes in tolerates a longer stretch. Give them a reason on screen while it runs.
 - A lesson from a real cut: when retention data says viewers are staying through a stretch, do not cut it because you are bored of it.
 - A default: a stretch where the creator reads a prompt or a document aloud can run at about 1.2x to 1.25x, with the words highlighted as they are read.
@@ -60,6 +64,8 @@ The person who built it, showing the inside and handing over the exact steps. A 
 - A lesson from a real cut: a comparison on screen is labelled plainly on each side ("Bad prompt" on the left, "Good prompt" on the right), and the one takeaway gets its own short text card ("You decide, not the AI").
 - A lesson from a real cut: a file listing on screen is blurred by default. The editor cannot tell which names are real; blurring everything is cheaper than guessing.
 - A lesson from a real cut: a visual cue used once (the screen going grey with a pause icon to mark a break in continuity) is used the same way every time after, or the viewer loses the meaning.
+- A lesson from a real cut: **when you list advantages or steps, each new one gets its number and a few words on screen** as it starts. If you say "first", the viewer waits for "second".
+- A lesson from a real cut: when you point people to another video at the end, show it bigger than a thumbnail: move to one side and play 3 to 5 clips of 2 seconds from its best moments.
 
 ## 8. Rules
 

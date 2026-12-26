@@ -284,6 +284,33 @@ From the 27 to 29 Oct podcast shorts build (added 2026-10-29 evening; "row N" is
 - **Receipts:** the editor's work log, 2026-11-05 18:49 to 20:14.
 - **Where it lives now:** here and `content/reference/long-form-lessons.md` (the review errors table: a folded fix is checked on the new render).
 
+### Cleaning a room out of a voice with a service (Auphonic), measured (added 2026-12-25)
+- **Why:** a listener called one track "super echoey" after it had passed every check. **A loudness meter cannot hear a room.** Somebody listens to each speaker on their own before a batch is called clean.
+- **The settings that were picked by ear, on 2 kinds of recording:**
+  - A long screen recording in an echoing room: speech isolation with the `studiovoice` filter. Of 5 versions of the same 60 s it won over the default pass, over DeepFilterNet before or after, and over running it twice. 42 minutes took about 2 minutes.
+  - One person talking to a camera: the full pass sounded **robotic**. The medium one won out of 6: `denoisemethod dynamic, denoiseamount 0, deverbamount 12, filtermethod hipfilter`, no leveler, then the level set with plain gain and a limiter in ffmpeg.
+- **So: make 4 to 6 versions of one 60 s sample, all at the same loudness, and let the person choose.** Then use that setting for every recording made in that room.
+- **Later default for one person's shorts and talking heads:** the `studiovoice` filter on the voice before music and effects are added.
+- **Clean one speaker at a time.** Only the person whose track has the room goes through it; a guest's clean track stays as it is.
+- **Traps:** the free plan returned 6.409 s of extra audio at the end of every file, so cut the answer back to the input's length before measuring or using it. The API refused whole numbers sent as decimals (HTTP 400). Keep the raw track as the fallback when the service is down or the credit is out, and write in the build log which one was used.
+- **Prove the sync:** compare speech onsets with the raw track at the start, the middle and the end (0 to 14 ms here), then put the clean sound back under the untouched picture with `-c:v copy`.
+- **Privacy:** the audio goes to an outside service. Send only the voice you mean to clean, and give the job a plain name.
+
+### Music under one person talking: set the level, skip the duck (added 2026-12-25)
+- **Long video:** voice at -14 LUFS and the bed 22 dB under it (-36), chosen after 18 dB under was called too loud. 1 video, 1 pick.
+- **Talking-head short:** about 28 dB under. 18 was too loud.
+- **Tried and dropped:** ducking the music under the voice. Somebody who talks without gaps keeps the duck closed, so the bed sat 30 dB under and vanished.
+- **The limiter takes some level back** (about 1.4 dB here), so step the gain until the limited result reads the target.
+- **A mono voice panned to 2 channels reads 3 dB hotter.** Scale it by 0.708, and always measure the finished mp4, never the parts.
+- **Making a track longer:** repeat whole bars, line the loop point up by correlation, crossfade over 1 beat.
+
+### Music on shorts: rotate, and mind the licence (added 2026-12-25)
+- **2 shorts in a row never carry the same track.** Keep a small folder of tracks you like and a log of which short used which; read the log and the posting plan before picking.
+- **Tracks need energy.** A flat one was taken out of the folder for that reason alone.
+- **A real (commercial) song never goes on YouTube.** The YouTube copy of that short gets a track from a licensed library; a copyright strike there can cost the channel.
+- **Have the music chosen before the last day.** Running out of time for it was the avoidable miss on 1 video.
+- **Effects are real recordings,** placed on what moves (a pop per card, a soft sweep per change of layout), never synthesised. On one fast short that worked, music and effects together sat 15.4 dB under the voice, with about 5 sweeps and 3 ticks in 33 seconds.
+
 ## Where these lived before this book (29 Oct 2026), and what still waited on a ruling
 
 Not tracked at all (one machine only):

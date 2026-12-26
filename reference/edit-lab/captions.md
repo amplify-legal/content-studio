@@ -366,6 +366,30 @@ Read off the whole build log (rows 1 to 235, T:210 to T:231) and the round-3 ver
 
 ---
 
+## K. November and December builds (added 2026-12-25)
+
+### 52. A proper-noun pass on the burned captions, before anyone watches
+- **Final method:** read every caption that carries a name of a person, a company or a product against a list written from the recording. Then search the caption file for words that sound like them.
+- **How we got there:** a company's name was captioned as a common word that sounds the same. It was called out on a Friday, and the next version still had it, at least once near the end. Naming the word to the transcriber fixes the transcript; it does not fix a caption file already made.
+
+### 53. Every piece is a whole number of frames, and the caption clock is built from the pieces
+- **What failed:** sped-up pieces did not end on a frame. Over 22 pieces the voice slid 0.15 to 0.21 s behind the captions, and the last word was clipped.
+- **Final method:** round every piece to whole frames after the speed change, cut picture and sound to exactly that, and add the caption times up from those lengths. The worst gap after the fix was 0.03 s.
+- **Check:** transcribe the finished file again and compare: every kept word present, the first and last words whole, each word within 0.05 s of its caption. `scripts/cut_words_check.py` does the words and the ends; a person listens to the first 5 s and the last 3 s.
+
+### 54. When the face sits low, the captions go above the head
+- On a phone recording the mouth can drop to caption height. Move the captions above the head for that stretch, never across the mouth.
+
+### 55. On a long video, every piece of text sits in a box
+- Titles, labels, callouts and questions: loose text is sent back. 1 exception a working channel kept: a podcast's own caption style, approved without a box, until the creator says which rule wins.
+- **Labels on a split screen come back every time the split screen does**, in the same place and the same words, or the viewer forgets which side is which.
+- **The good side in green, the bad side in red**, and a very weak see-through red over the bad window while the creator says what is wrong with it.
+
+### 56. The phone-made look for talking heads (measured on 3 reels that did well)
+- **Headline:** 5 to 8 words, Title Case, at the top from the first frame, in a rounded box that hugs each line, black on white. It says the promise, not the sentence being spoken. An emoji may open it.
+- **After the hook, only a few short labels** (1 to 4 words, 4 to 6 in the whole video, on white, black or red). 13 to 18 labels was too many and none at all was too few.
+- **Captions:** a bold rounded sans (Montserrat Bold), white, 1 to 4 words on 1 line, at about 80% of the height, the spoken word in a coloured box. Render them at full size: captions scaled up from a smaller render were visibly pixelated.
+
 ## Still open in this file
 
 1. **The native look's own floor.** The shared gate fails under 47 px (item 7); settle the Instagram look's 34 px capital floor (item 45) against it in your taste file.
